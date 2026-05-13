@@ -1,0 +1,2519 @@
+Coverage Report by instance with details
+
+=================================================================================
+=== Instance: /top/sif
+=== Design Unit: work.SPI_slave_if
+=================================================================================
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                         96        96         0   100.00%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /top/sif --
+
+                                              Node      1H->0L      0L->1H                          "Coverage"
+                                              ---------------------------------------------------------------
+                                              MISO           1           1                              100.00 
+                                          MISO_ref           1           1                              100.00 
+                                              MOSI           1           1                              100.00 
+                                              SS_n           1           1                              100.00 
+                              array_for_MOSI[10-0]           1           1                              100.00 
+                                               clk           1           1                              100.00 
+                                             rst_n           1           1                              100.00 
+                                      rx_data[9-0]           1           1                              100.00 
+                                  rx_data_ref[9-0]           1           1                              100.00 
+                                          rx_valid           1           1                              100.00 
+                                      rx_valid_ref           1           1                              100.00 
+                                      tx_data[7-0]           1           1                              100.00 
+                                          tx_valid           1           1                              100.00 
+
+Total Node Count     =         48 
+Toggled Node Count   =         48 
+Untoggled Node Count =          0 
+
+Toggle Coverage      =     100.00% (96 of 96 bins)
+
+=================================================================================
+=== Instance: /top/DUT/sva
+=== Design Unit: work.SPI_slave_sva
+=================================================================================
+
+Assertion Coverage:
+    Assertions                       3         3         0   100.00%
+--------------------------------------------------------------------
+Name                 File(Line)                   Failure      Pass 
+                                                  Count        Count
+--------------------------------------------------------------------
+/top/DUT/sva/assert__SS_n_eventually_after_10_cycles
+                     SPI_slave_sva.sv(34)               0          1
+/top/DUT/sva/assert__rx_valid_after_10_cycles
+                     SPI_slave_sva.sv(33)               0          1
+/top/DUT/sva/assert__reset_check
+                     SPI_slave_sva.sv(32)               0          1
+
+Directive Coverage:
+    Directives                       3         3         0   100.00%
+
+DIRECTIVE COVERAGE:
+--------------------------------------------------------------------------------------------
+Name                                     Design Design   Lang File(Line)      Hits Status    
+                                         Unit   UnitType                                     
+--------------------------------------------------------------------------------------------
+/top/DUT/sva/cover__SS_n_eventually_after_10_cycles 
+                                         SPI_slave_sva Verilog  SVA  SPI_slave_sva.sv(39)
+                                                                               560 Covered   
+/top/DUT/sva/cover__rx_valid_after_10_cycles 
+                                         SPI_slave_sva Verilog  SVA  SPI_slave_sva.sv(38)
+                                                                               804 Covered   
+/top/DUT/sva/cover__reset_check          SPI_slave_sva Verilog  SVA  SPI_slave_sva.sv(37)
+                                                                               374 Covered   
+
+=================================================================================
+=== Instance: /top/DUT
+=== Design Unit: work.SLAVE
+=================================================================================
+
+Assertion Coverage:
+    Assertions                       7         7         0   100.00%
+--------------------------------------------------------------------
+Name                 File(Line)                   Failure      Pass 
+                                                  Count        Count
+--------------------------------------------------------------------
+/top/DUT/assert__p_READ_DATA_to_IDLE
+                     SPI_slave.sv(168)                  0          1
+/top/DUT/assert__p_READ_ADD_to_IDLE
+                     SPI_slave.sv(167)                  0          1
+/top/DUT/assert__p_WRITE_to_IDLE
+                     SPI_slave.sv(166)                  0          1
+/top/DUT/assert__p_CHK_CMD_to_WRITE
+                     SPI_slave.sv(165)                  0          1
+/top/DUT/assert__p_CHK_CMD_to_READ_DATA
+                     SPI_slave.sv(164)                  0          1
+/top/DUT/assert__p_CHK_CMD_to_READ_ADD
+                     SPI_slave.sv(163)                  0          1
+/top/DUT/assert__p_IDLE_to_CHK_CMD
+                     SPI_slave.sv(162)                  0          1
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                        33        33         0   100.00%
+
+================================Branch Details================================
+
+Branch Coverage for instance /top/DUT
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File SPI_slave.sv
+------------------------------------IF Branch------------------------------------
+    11                                      4785     Count coming in to IF
+    11              1                        374         if (~sif.rst_n) begin
+    14              1                       4411         else begin
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------CASE Branch------------------------------------
+    20                                     11978     Count coming in to CASE
+    21              1                       2623             IDLE : begin
+    27              1                       1678             CHK_CMD : begin
+    41              1                       3191             WRITE : begin
+    47              1                       2523             READ_ADD : begin
+    53              1                       1962             READ_DATA : begin
+                                               1     All False Count
+Branch totals: 6 hits of 6 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    22                                      2623     Count coming in to IF
+    22              1                       1157                 if (sif.SS_n)
+    24              1                       1466                 else
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    28                                      1678     Count coming in to IF
+    30              1                       1678                 else begin
+Branch totals: 1 hit of 1 branch = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    31                                      1678     Count coming in to IF
+    31              1                        843                     if (~sif.MOSI)
+    33              1                        835                     else begin
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    34                                       835     Count coming in to IF
+    34              1                        301                         if (received_address) 
+    36              1                        534                         else
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    42                                      3191     Count coming in to IF
+    42              1                        403                 if (sif.SS_n)
+    44              1                       2788                 else
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    48                                      2523     Count coming in to IF
+    48              1                        273                 if (sif.SS_n)
+    50              1                       2250                 else
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    54                                      1962     Count coming in to IF
+    54              1                        120                 if (sif.SS_n)
+    56              1                       1842                 else
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    63                                     15495     Count coming in to IF
+    63              1                        374         if (~sif.rst_n) begin 
+    70              1                      15121         else begin
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    79                                      5437     Count coming in to IF
+    79              1                       4643                     if (counter > 0) begin
+    83              1                        794                     else begin
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    88                                      3692     Count coming in to IF
+    88              1                       3156                     if (counter > 0) begin
+    92              1                        536                     else begin
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    98                                      3415     Count coming in to IF
+    98              1                       1481                     if (sif.tx_valid) begin
+    108             1                       1934                     else begin
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    100                                     1481     Count coming in to IF
+    100             1                       1241                         if (counter > 0) begin
+    104             1                        240                         else begin
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    109                                     1934     Count coming in to IF
+    109             1                       1782                         if (counter > 0) begin
+    113             1                        152                         else begin
+Branch totals: 2 hits of 2 branches = 100.00%
+
+
+Condition Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Conditions                       4         4         0   100.00%
+
+================================Condition Details================================
+
+Condition Coverage for instance /top/DUT --
+
+  File SPI_slave.sv
+----------------Focused Condition View-------------------
+Line       79 Item    1  (counter > 0)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+     Input Term   Covered  Reason for no coverage   Hint
+    -----------  --------  -----------------------  --------------
+  (counter > 0)         Y
+
+     Rows:       Hits  FEC Target            Non-masking condition(s)      
+ ---------  ---------  --------------------  -------------------------     
+  Row   1:          1  (counter > 0)_0       -                             
+  Row   2:          1  (counter > 0)_1       -                             
+
+----------------Focused Condition View-------------------
+Line       88 Item    1  (counter > 0)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+     Input Term   Covered  Reason for no coverage   Hint
+    -----------  --------  -----------------------  --------------
+  (counter > 0)         Y
+
+     Rows:       Hits  FEC Target            Non-masking condition(s)      
+ ---------  ---------  --------------------  -------------------------     
+  Row   1:          1  (counter > 0)_0       -                             
+  Row   2:          1  (counter > 0)_1       -                             
+
+----------------Focused Condition View-------------------
+Line       100 Item    1  (counter > 0)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+     Input Term   Covered  Reason for no coverage   Hint
+    -----------  --------  -----------------------  --------------
+  (counter > 0)         Y
+
+     Rows:       Hits  FEC Target            Non-masking condition(s)      
+ ---------  ---------  --------------------  -------------------------     
+  Row   1:          1  (counter > 0)_0       -                             
+  Row   2:          1  (counter > 0)_1       -                             
+
+----------------Focused Condition View-------------------
+Line       109 Item    1  (counter > 0)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+     Input Term   Covered  Reason for no coverage   Hint
+    -----------  --------  -----------------------  --------------
+  (counter > 0)         Y
+
+     Rows:       Hits  FEC Target            Non-masking condition(s)      
+ ---------  ---------  --------------------  -------------------------     
+  Row   1:          1  (counter > 0)_0       -                             
+  Row   2:          1  (counter > 0)_1       -                             
+
+
+
+Directive Coverage:
+    Directives                       7         7         0   100.00%
+
+DIRECTIVE COVERAGE:
+--------------------------------------------------------------------------------------------
+Name                                     Design Design   Lang File(Line)      Hits Status    
+                                         Unit   UnitType                                     
+--------------------------------------------------------------------------------------------
+/top/DUT/cover__p_READ_DATA_to_IDLE      SLAVE  Verilog  SVA  SPI_slave.sv(177)
+                                                                               119 Covered   
+/top/DUT/cover__p_READ_ADD_to_IDLE       SLAVE  Verilog  SVA  SPI_slave.sv(176)
+                                                                               258 Covered   
+/top/DUT/cover__p_WRITE_to_IDLE          SLAVE  Verilog  SVA  SPI_slave.sv(175)
+                                                                               388 Covered   
+/top/DUT/cover__p_CHK_CMD_to_WRITE       SLAVE  Verilog  SVA  SPI_slave.sv(174)
+                                                                               514 Covered   
+/top/DUT/cover__p_CHK_CMD_to_READ_DATA   SLAVE  Verilog  SVA  SPI_slave.sv(173)
+                                                                               197 Covered   
+/top/DUT/cover__p_CHK_CMD_to_READ_ADD    SLAVE  Verilog  SVA  SPI_slave.sv(172)
+                                                                               349 Covered   
+/top/DUT/cover__p_IDLE_to_CHK_CMD        SLAVE  Verilog  SVA  SPI_slave.sv(171)
+                                                                              1093 Covered   
+FSM Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    FSM States                       5         5         0   100.00%
+    FSM Transitions                  8         8         0   100.00%
+
+================================FSM Details================================
+
+FSM Coverage for instance /top/DUT --
+
+FSM_ID: cs
+    Current State Object : cs
+    ----------------------
+    State Value MapInfo :
+    ---------------------
+Line          State Name               Value
+----          ----------               -----
+  21                IDLE                   0
+  27             CHK_CMD                   2
+  47            READ_ADD                   3
+  53           READ_DATA                   4
+  41               WRITE                   1
+    Covered States :
+    ----------------
+                   State           Hit_count
+                   -----           ---------
+                    IDLE                1513          
+                 CHK_CMD                1119          
+                READ_ADD                 709          
+               READ_DATA                 400          
+                   WRITE                1044          
+    Covered Transitions :
+    ---------------------
+Line            Trans_ID           Hit_count          Transition          
+----            --------           ---------          ----------          
+  25                   0                1119          IDLE -> CHK_CMD               
+  37                   1                 360          CHK_CMD -> READ_ADD           
+  35                   2                 203          CHK_CMD -> READ_DATA          
+  32                   3                 530          CHK_CMD -> WRITE              
+  29                   4                  26          CHK_CMD -> IDLE               
+  49                   5                 360          READ_ADD -> IDLE              
+  55                   6                 202          READ_DATA -> IDLE             
+  43                   7                 530          WRITE -> IDLE                 
+
+
+    Summary                       Bins      Hits    Misses  Coverage
+    -------                       ----      ----    ------  --------
+        FSM States                   5         5         0   100.00%
+        FSM Transitions              8         8         0   100.00%
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                      38        38         0   100.00%
+
+================================Statement Details================================
+
+Statement Coverage for instance /top/DUT --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File SPI_slave.sv
+    1                                                module SLAVE (SPI_slave_if.DUT sif);
+    2                                                import SPI_slave_shared_pkg::*;
+    3                                                
+    4                                                SPI_slave_state_e cs, ns;
+    5                                                
+    6                                                reg [3:0] counter;
+    7                                                reg       received_address;
+    8                                                
+    9                                                
+    10              1                       4785     always @(posedge sif.clk) begin
+    11                                                   if (~sif.rst_n) begin
+    12              1                        374             cs <= IDLE;
+    13                                                   end
+    14                                                   else begin
+    15              1                       4411             cs <= ns;
+    16                                                   end
+    17                                               end
+    18                                               
+    19              1                      11978     always @(*) begin
+    20                                                   case (cs)
+    21                                                       IDLE : begin
+    22                                                           if (sif.SS_n)
+    23              1                       1157                     ns = IDLE;
+    24                                                           else
+    25              1                       1466                     ns = CHK_CMD;
+    26                                                       end
+    27                                                       CHK_CMD : begin
+    28                                                           if (sif.SS_n)
+    29                                                               ns = IDLE;
+    30                                                           else begin
+    31                                                               if (~sif.MOSI)
+    32              1                        843                         ns = WRITE;
+    33                                                               else begin
+    34                                                                   if (received_address) 
+    35              1                        301                             ns = READ_DATA; //bug: READ_ADD ==> READ_DATA
+    36                                                                   else
+    37              1                        534                             ns = READ_ADD; //bug: READ_DATA ==> READ_ADD
+    38                                                               end
+    39                                                           end
+    40                                                       end
+    41                                                       WRITE : begin
+    42                                                           if (sif.SS_n)
+    43              1                        403                     ns = IDLE;
+    44                                                           else
+    45              1                       2788                     ns = WRITE;
+    46                                                       end
+    47                                                       READ_ADD : begin
+    48                                                           if (sif.SS_n)
+    49              1                        273                     ns = IDLE;
+    50                                                           else
+    51              1                       2250                     ns = READ_ADD;
+    52                                                       end
+    53                                                       READ_DATA : begin
+    54                                                           if (sif.SS_n)
+    55              1                        120                     ns = IDLE;
+    56                                                           else
+    57              1                       1842                     ns = READ_DATA;
+    58                                                       end
+    59                                                   endcase
+    60                                               end
+    61                                               
+    62              1                      15495     always @(posedge sif.clk) begin
+    63                                                   if (~sif.rst_n) begin 
+    64              1                        374             counter <= 0; //bug
+    65              1                        374             sif.rx_data <= 0;
+    66              1                        374             sif.rx_valid <= 0;
+    67              1                        374             received_address <= 0;
+    68              1                        374             sif.MISO <= 0;
+    69                                                   end
+    70                                                   else begin
+    71                                                       case (cs)
+    72                                                           IDLE : begin
+    73              1                       1484                     sif.rx_valid <= 0;
+    74                                                           end
+    75                                                           CHK_CMD : begin
+    76              1                       1093                     counter <= 10;
+    77                                                           end
+    78                                                           WRITE : begin
+    79                                                               if (counter > 0) begin
+    80              1                       4643                         sif.rx_data[counter-1] <= sif.MOSI;
+    81              1                       4643                         counter <= counter - 1;
+    82                                                               end
+    83                                                               else begin
+    84              1                        794                         sif.rx_valid <= 1;
+    85                                                               end
+    86                                                           end
+    87                                                           READ_ADD : begin
+    88                                                               if (counter > 0) begin
+    89              1                       3156                         sif.rx_data[counter-1] <= sif.MOSI;
+    90              1                       3156                         counter <= counter - 1;
+    91                                                               end
+    92                                                               else begin
+    93              1                        536                         sif.rx_valid <= 1;
+    94              1                        536                         received_address <= 1;
+    95                                                               end
+    96                                                           end
+    97                                                           READ_DATA : begin
+    98                                                               if (sif.tx_valid) begin
+    99              1                       1481                         sif.rx_valid <= 0; 
+    100                                                                  if (counter > 0) begin
+    101             1                       1241                             sif.MISO <= sif.tx_data[counter-1];
+    102             1                       1241                             counter <= counter - 1;
+    103                                                                  end
+    104                                                                  else begin
+    105             1                        240                             received_address <= 0;
+    106                                                                  end
+    107                                                              end
+    108                                                              else begin
+    109                                                                  if (counter > 0) begin
+    110             1                       1782                             sif.rx_data[counter-1] <= sif.MOSI;
+    111             1                       1782                             counter <= counter - 1;
+    112                                                                  end
+    113                                                                  else begin
+    114             1                        152                             sif.rx_valid <= 1;
+    115             1                        152                             counter <= 9; //bug
+
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                         20        20         0   100.00%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /top/DUT --
+
+                                              Node      1H->0L      0L->1H                          "Coverage"
+                                              ---------------------------------------------------------------
+                                      counter[3-0]           1           1                              100.00 
+                                                cs               ENUM type       Value       Count 
+                                                                      IDLE           4      100.00 
+                                                                     WRITE           1      100.00 
+                                                                   CHK_CMD           4      100.00 
+                                                                  READ_ADD           2      100.00 
+                                                                 READ_DATA           1      100.00 
+                                                ns               ENUM type       Value       Count 
+                                                                      IDLE           2      100.00 
+                                                                     WRITE           1      100.00 
+                                                                   CHK_CMD           2      100.00 
+                                                                  READ_ADD           1      100.00 
+                                                                 READ_DATA           1      100.00 
+                                  received_address           1           1                              100.00 
+
+Total Node Count     =         15 
+Toggled Node Count   =         15 
+Untoggled Node Count =          0 
+
+Toggle Coverage      =     100.00% (20 of 20 bins)
+
+=================================================================================
+=== Instance: /top/golden_model
+=== Design Unit: work.Golden
+=================================================================================
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                        39        36         3    92.30%
+
+================================Branch Details================================
+
+Branch Coverage for instance /top/golden_model
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File Golden_SPI_slave.sv
+------------------------------------IF Branch------------------------------------
+    10                                      4785     Count coming in to IF
+    10              1                        374             if(!sif.rst_n)begin
+    13              1                       4411             else begin
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------CASE Branch------------------------------------
+    19                                     11978     Count coming in to CASE
+    20              1                       2623                 IDLE:begin
+    26              1                       1678                 CHK_CMD:begin
+    36              1                       3191                 WRITE:begin
+    42              1                       2523                 READ_ADD:begin
+    48              1                       1962                 READ_DATA:begin
+                                               1     All False Count
+Branch totals: 6 hits of 6 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    21                                      2623     Count coming in to IF
+    21              1                       1466                     if(!sif.SS_n)
+    23              1                       1157                     else 
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    27                                      1678     Count coming in to IF
+    27              1                        301                     if (!sif.SS_n && sif.MOSI && read_signal)
+    29              1                        534                     else if(!sif.SS_n && sif.MOSI && !read_signal)
+    31              1                        843                     else if(!sif.SS_n && !sif.MOSI)
+    33              1                    ***0***                     else if(sif.SS_n)
+                                         ***0***     All False Count
+Branch totals: 3 hits of 5 branches = 60.00%
+
+------------------------------------IF Branch------------------------------------
+    37                                      3191     Count coming in to IF
+    37              1                       2788                     if(!sif.SS_n)
+    39              1                        403                     else 
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    43                                      2523     Count coming in to IF
+    43              1                       2250                     if(!sif.SS_n)
+    45              1                        273                     else 
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    49                                      1962     Count coming in to IF
+    49              1                       1842                     if(!sif.SS_n)
+    51              1                        120                     else 
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    57                                     15495     Count coming in to IF
+    57              1                        374             if(!sif.rst_n)begin
+    64              1                      15121             else begin
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    66                                     15121     Count coming in to IF
+    66              1                       1484             if(state == IDLE) begin
+    69              1                       1093             else if(state == CHK_CMD) begin
+    72              1                       5437             else if(state == WRITE) begin
+    81              1                       3692             else if(state == READ_ADD) begin
+    91              1                       3415             else if(state == READ_DATA) begin
+                                         ***0***     All False Count
+Branch totals: 5 hits of 6 branches = 83.33%
+
+------------------------------------IF Branch------------------------------------
+    73                                      5437     Count coming in to IF
+    73              1                       4643                 if (bit_index > 0) begin
+    77              1                        794                 else begin
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    82                                      3692     Count coming in to IF
+    82              1                       3156                 if (bit_index > 0) begin
+    86              1                        536                 else begin
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    92                                      3415     Count coming in to IF
+    92              1                       1481                 if (sif.tx_valid) begin
+    102             1                       1934                 else begin
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    94                                      1481     Count coming in to IF
+    94              1                       1241                     if (bit_index > 0) begin
+    98              1                        240                     else begin
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    103                                     1934     Count coming in to IF
+    103             1                       1782                     if (bit_index > 0) begin
+    107             1                        152                     else begin
+Branch totals: 2 hits of 2 branches = 100.00%
+
+
+Condition Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Conditions                      17        11         6    64.70%
+
+================================Condition Details================================
+
+Condition Coverage for instance /top/golden_model --
+
+  File Golden_SPI_slave.sv
+----------------Focused Condition View-------------------
+Line       27 Item    1  ((~sif.SS_n && sif.MOSI) && read_signal)
+Condition totals: 2 of 3 input terms covered = 66.66%
+
+   Input Term   Covered  Reason for no coverage   Hint
+  -----------  --------  -----------------------  --------------
+     sif.SS_n         N  '_1' not hit             Hit '_1'
+     sif.MOSI         Y
+  read_signal         Y
+
+     Rows:       Hits  FEC Target            Non-masking condition(s)      
+ ---------  ---------  --------------------  -------------------------     
+  Row   1:          1  sif.SS_n_0            (read_signal && sif.MOSI)     
+  Row   2:    ***0***  sif.SS_n_1            -                             
+  Row   3:          1  sif.MOSI_0            ~sif.SS_n                     
+  Row   4:          1  sif.MOSI_1            (read_signal && ~sif.SS_n)    
+  Row   5:          1  read_signal_0         (~sif.SS_n && sif.MOSI)       
+  Row   6:          1  read_signal_1         (~sif.SS_n && sif.MOSI)       
+
+----------------Focused Condition View-------------------
+Line       29 Item    1  ((~sif.SS_n && sif.MOSI) && ~read_signal)
+Condition totals: 1 of 3 input terms covered = 33.33%
+
+   Input Term   Covered  Reason for no coverage   Hint
+  -----------  --------  -----------------------  --------------
+     sif.SS_n         N  '_1' not hit             Hit '_1'
+     sif.MOSI         Y
+  read_signal         N  '_1' not hit             Hit '_1'
+
+     Rows:       Hits  FEC Target            Non-masking condition(s)      
+ ---------  ---------  --------------------  -------------------------     
+  Row   1:          1  sif.SS_n_0            (~read_signal && sif.MOSI)    
+  Row   2:    ***0***  sif.SS_n_1            -                             
+  Row   3:          1  sif.MOSI_0            ~sif.SS_n                     
+  Row   4:          1  sif.MOSI_1            (~read_signal && ~sif.SS_n)   
+  Row   5:          1  read_signal_0         (~sif.SS_n && sif.MOSI)       
+  Row   6:    ***0***  read_signal_1         (~sif.SS_n && sif.MOSI)       
+
+----------------Focused Condition View-------------------
+Line       31 Item    1  (sif.SS_n ~| sif.MOSI)
+Condition totals: 0 of 2 input terms covered = 0.00%
+
+  Input Term   Covered  Reason for no coverage   Hint
+ -----------  --------  -----------------------  --------------
+    sif.SS_n         N  '_1' not hit             Hit '_1'
+    sif.MOSI         N  '_1' not hit             Hit '_1'
+
+     Rows:       Hits  FEC Target            Non-masking condition(s)      
+ ---------  ---------  --------------------  -------------------------     
+  Row   1:          1  sif.SS_n_0            ~sif.MOSI                     
+  Row   2:    ***0***  sif.SS_n_1            ~sif.MOSI                     
+  Row   3:          1  sif.MOSI_0            ~sif.SS_n                     
+  Row   4:    ***0***  sif.MOSI_1            ~sif.SS_n                     
+
+----------------Focused Condition View-------------------
+Line       66 Item    1  (state == IDLE)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+       Input Term   Covered  Reason for no coverage   Hint
+      -----------  --------  -----------------------  --------------
+  (state == IDLE)         Y
+
+     Rows:       Hits  FEC Target            Non-masking condition(s)      
+ ---------  ---------  --------------------  -------------------------     
+  Row   1:          1  (state == IDLE)_0     -                             
+  Row   2:          1  (state == IDLE)_1     -                             
+
+----------------Focused Condition View-------------------
+Line       69 Item    1  (state == CHK_CMD)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+          Input Term   Covered  Reason for no coverage   Hint
+         -----------  --------  -----------------------  --------------
+  (state == CHK_CMD)         Y
+
+     Rows:       Hits  FEC Target            Non-masking condition(s)      
+ ---------  ---------  --------------------  -------------------------     
+  Row   1:          1  (state == CHK_CMD)_0  -                             
+  Row   2:          1  (state == CHK_CMD)_1  -                             
+
+----------------Focused Condition View-------------------
+Line       72 Item    1  (state == WRITE)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+        Input Term   Covered  Reason for no coverage   Hint
+       -----------  --------  -----------------------  --------------
+  (state == WRITE)         Y
+
+     Rows:       Hits  FEC Target            Non-masking condition(s)      
+ ---------  ---------  --------------------  -------------------------     
+  Row   1:          1  (state == WRITE)_0    -                             
+  Row   2:          1  (state == WRITE)_1    -                             
+
+----------------Focused Condition View-------------------
+Line       73 Item    1  (bit_index > 0)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+       Input Term   Covered  Reason for no coverage   Hint
+      -----------  --------  -----------------------  --------------
+  (bit_index > 0)         Y
+
+     Rows:       Hits  FEC Target            Non-masking condition(s)      
+ ---------  ---------  --------------------  -------------------------     
+  Row   1:          1  (bit_index > 0)_0     -                             
+  Row   2:          1  (bit_index > 0)_1     -                             
+
+----------------Focused Condition View-------------------
+Line       81 Item    1  (state == READ_ADD)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+           Input Term   Covered  Reason for no coverage   Hint
+          -----------  --------  -----------------------  --------------
+  (state == READ_ADD)         Y
+
+     Rows:       Hits  FEC Target             Non-masking condition(s)      
+ ---------  ---------  --------------------   -------------------------     
+  Row   1:          1  (state == READ_ADD)_0  -                             
+  Row   2:          1  (state == READ_ADD)_1  -                             
+
+----------------Focused Condition View-------------------
+Line       82 Item    1  (bit_index > 0)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+       Input Term   Covered  Reason for no coverage   Hint
+      -----------  --------  -----------------------  --------------
+  (bit_index > 0)         Y
+
+     Rows:       Hits  FEC Target            Non-masking condition(s)      
+ ---------  ---------  --------------------  -------------------------     
+  Row   1:          1  (bit_index > 0)_0     -                             
+  Row   2:          1  (bit_index > 0)_1     -                             
+
+----------------Focused Condition View-------------------
+Line       91 Item    1  (state == READ_DATA)
+Condition totals: 0 of 1 input term covered = 0.00%
+
+            Input Term   Covered  Reason for no coverage   Hint
+           -----------  --------  -----------------------  --------------
+  (state == READ_DATA)         N  '_0' not hit             Hit '_0'
+
+     Rows:       Hits  FEC Target              Non-masking condition(s)      
+ ---------  ---------  --------------------    -------------------------     
+  Row   1:    ***0***  (state == READ_DATA)_0  -                             
+  Row   2:          1  (state == READ_DATA)_1  -                             
+
+----------------Focused Condition View-------------------
+Line       94 Item    1  (bit_index > 0)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+       Input Term   Covered  Reason for no coverage   Hint
+      -----------  --------  -----------------------  --------------
+  (bit_index > 0)         Y
+
+     Rows:       Hits  FEC Target            Non-masking condition(s)      
+ ---------  ---------  --------------------  -------------------------     
+  Row   1:          1  (bit_index > 0)_0     -                             
+  Row   2:          1  (bit_index > 0)_1     -                             
+
+----------------Focused Condition View-------------------
+Line       103 Item    1  (bit_index > 0)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+       Input Term   Covered  Reason for no coverage   Hint
+      -----------  --------  -----------------------  --------------
+  (bit_index > 0)         Y
+
+     Rows:       Hits  FEC Target            Non-masking condition(s)      
+ ---------  ---------  --------------------  -------------------------     
+  Row   1:          1  (bit_index > 0)_0     -                             
+  Row   2:          1  (bit_index > 0)_1     -                             
+
+
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                      40        39         1    97.50%
+
+================================Statement Details================================
+
+Statement Coverage for instance /top/golden_model --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File Golden_SPI_slave.sv
+    1                                                module Golden(SPI_slave_if.Golden sif);
+    2                                                    import SPI_slave_shared_pkg::*;
+    3                                                
+    4                                                    SPI_slave_state_e state , next_state;
+    5                                                
+    6                                                    reg read_signal;
+    7                                                    reg [3:0] bit_index;
+    8                                                
+    9               1                       4785         always @(posedge sif.clk) begin
+    10                                                       if(!sif.rst_n)begin
+    11              1                        374                 state       <= IDLE;
+    12                                                       end
+    13                                                       else begin
+    14              1                       4411                 state       <= next_state; 
+    15                                                       end
+    16                                                   end
+    17                                               
+    18              1                      11978         always @(*) begin
+    19                                                       case(state)
+    20                                                           IDLE:begin
+    21                                                               if(!sif.SS_n)
+    22              1                       1466                         next_state = CHK_CMD;
+    23                                                               else 
+    24              1                       1157                         next_state = IDLE;
+    25                                                           end
+    26                                                           CHK_CMD:begin
+    27                                                               if (!sif.SS_n && sif.MOSI && read_signal)
+    28              1                        301                         next_state = READ_DATA;
+    29                                                               else if(!sif.SS_n && sif.MOSI && !read_signal)
+    30              1                        534                         next_state = READ_ADD;
+    31                                                               else if(!sif.SS_n && !sif.MOSI)
+    32              1                        843                         next_state = WRITE;
+    33                                                               else if(sif.SS_n)
+    34              1                    ***0***                         next_state = IDLE;
+    35                                                           end
+    36                                                           WRITE:begin
+    37                                                               if(!sif.SS_n)
+    38              1                       2788                         next_state = WRITE;
+    39                                                               else 
+    40              1                        403                         next_state = IDLE;
+    41                                                           end
+    42                                                           READ_ADD:begin
+    43                                                               if(!sif.SS_n)
+    44              1                       2250                         next_state = READ_ADD;
+    45                                                               else 
+    46              1                        273                         next_state = IDLE;
+    47                                                           end
+    48                                                           READ_DATA:begin
+    49                                                               if(!sif.SS_n)
+    50              1                       1842                         next_state = READ_DATA;
+    51                                                               else 
+    52              1                        120                         next_state = IDLE;
+    53                                                           end
+    54                                                       endcase
+    55                                                   end
+    56              1                      15495         always @(posedge sif.clk)begin
+    57                                                       if(!sif.rst_n)begin
+    58              1                        374                 sif.MISO_ref         <= 0;
+    59              1                        374                 bit_index      <= 0;
+    60              1                        374                 read_signal  <= 0;
+    61              1                        374                 sif.rx_data_ref      <= 0;
+    62              1                        374                 sif.rx_valid_ref     <= 0;
+    63                                                       end
+    64                                                       else begin
+    65              1                      15121                 next_state = state;
+    66                                                       if(state == IDLE) begin
+    67              1                       1484                 sif.rx_valid_ref <= 0; 
+    68                                                       end
+    69                                                       else if(state == CHK_CMD) begin
+    70              1                       1093                 bit_index <= 10;
+    71                                                       end
+    72                                                       else if(state == WRITE) begin
+    73                                                           if (bit_index > 0) begin
+    74              1                       4643                 sif.rx_data_ref[bit_index-1] <= sif.MOSI;
+    75              1                       4643                 bit_index <= bit_index - 1;
+    76                                                           end
+    77                                                           else begin
+    78              1                        794                 sif.rx_valid_ref <= 1;
+    79                                                           end
+    80                                                       end
+    81                                                       else if(state == READ_ADD) begin
+    82                                                           if (bit_index > 0) begin
+    83              1                       3156                 sif.rx_data_ref[bit_index-1] <= sif.MOSI;
+    84              1                       3156                 bit_index <= bit_index - 1;
+    85                                                           end
+    86                                                           else begin
+    87              1                        536                     sif.rx_valid_ref <= 1;
+    88              1                        536                     read_signal <= 1;
+    89                                                           end
+    90                                                       end
+    91                                                       else if(state == READ_DATA) begin
+    92                                                           if (sif.tx_valid) begin
+    93              1                       1481                     sif.rx_valid_ref <= 0;
+    94                                                               if (bit_index > 0) begin
+    95              1                       1241                         sif.MISO_ref <= sif.tx_data[bit_index-1];
+    96              1                       1241                         bit_index <= bit_index - 1;
+    97                                                               end
+    98                                                               else begin
+    99              1                        240                         read_signal <= 0;
+    100                                                              end
+    101                                                          end
+    102                                                          else begin
+    103                                                              if (bit_index > 0) begin
+    104             1                       1782                         sif.rx_data_ref[bit_index-1] <= sif.MOSI;
+    105             1                       1782                         bit_index <= bit_index - 1;
+    106                                                              end
+    107                                                              else begin
+    108             1                        152                         sif.rx_valid_ref <= 1;
+    109             1                        152                         bit_index <= 9;
+
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                         20        20         0   100.00%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /top/golden_model --
+
+                                              Node      1H->0L      0L->1H                          "Coverage"
+                                              ---------------------------------------------------------------
+                                    bit_index[3-0]           1           1                              100.00 
+                                        next_state               ENUM type       Value       Count 
+                                                                      IDLE           9      100.00 
+                                                                     WRITE           1      100.00 
+                                                                   CHK_CMD           9      100.00 
+                                                                  READ_ADD           2      100.00 
+                                                                 READ_DATA           1      100.00 
+                                       read_signal           1           1                              100.00 
+                                             state               ENUM type       Value       Count 
+                                                                      IDLE           4      100.00 
+                                                                     WRITE           1      100.00 
+                                                                   CHK_CMD           4      100.00 
+                                                                  READ_ADD           2      100.00 
+                                                                 READ_DATA           1      100.00 
+
+Total Node Count     =         15 
+Toggled Node Count   =         15 
+Untoggled Node Count =          0 
+
+Toggle Coverage      =     100.00% (20 of 20 bins)
+
+=================================================================================
+=== Instance: /top
+=== Design Unit: work.top
+=================================================================================
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                       6         6         0   100.00%
+
+================================Statement Details================================
+
+Statement Coverage for instance /top --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File SPI_slave_top.sv
+    5                                                module top ();
+    6                                                    bit clk;
+    7                                                
+    8               1                      30991         always #5 clk = ~clk;
+    8               2                      30990     
+    9                                                
+    10                                                   SPI_slave_if sif(clk);
+    11                                               
+    12                                                   SLAVE DUT (sif);
+    13                                               
+    14                                                   Golden golden_model (sif);
+    15                                               
+    16              1                       3332         assign sif.cs = DUT.cs;
+    17              1                       3332         assign sif.cs_ref = golden_model.state;
+    18                                               
+    19                                                   bind SLAVE SPI_slave_sva sva (sif);
+    20                                               
+    21                                                   initial begin
+    22              1                          1             uvm_config_db#(virtual SPI_slave_if)::set(null, "uvm_test_top", "vif", sif);
+    23              1                          1             run_test("SPI_slave_test");
+
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                          2         2         0   100.00%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /top --
+
+                                              Node      1H->0L      0L->1H                          "Coverage"
+                                              ---------------------------------------------------------------
+                                               clk           1           1                              100.00 
+
+Total Node Count     =          1 
+Toggled Node Count   =          1 
+Untoggled Node Count =          0 
+
+Toggle Coverage      =     100.00% (2 of 2 bins)
+
+=================================================================================
+=== Instance: /SPI_slave_config_pkg
+=== Design Unit: work.SPI_slave_config_pkg
+=================================================================================
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                        10         0        10     0.00%
+
+================================Branch Details================================
+
+Branch Coverage for instance /SPI_slave_config_pkg
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File SPI_slave_cfg.sv
+------------------------------------IF Branch------------------------------------
+    6                                    ***0***     Count coming in to IF
+    6               1                    ***0***             `uvm_object_utils(SPI_slave_cfg)
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.00%
+
+------------------------------------IF Branch------------------------------------
+    6                                    ***0***     Count coming in to IF
+    6               2                    ***0***             `uvm_object_utils(SPI_slave_cfg)
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.00%
+
+------------------------------------IF Branch------------------------------------
+    6                                    ***0***     Count coming in to IF
+    6               3                    ***0***             `uvm_object_utils(SPI_slave_cfg)
+    6               4                    ***0***             `uvm_object_utils(SPI_slave_cfg)
+Branch totals: 0 hits of 2 branches = 0.00%
+
+------------------------------------IF Branch------------------------------------
+    6                                    ***0***     Count coming in to IF
+    6               5                    ***0***             `uvm_object_utils(SPI_slave_cfg)
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.00%
+
+------------------------------------IF Branch------------------------------------
+    6                                    ***0***     Count coming in to IF
+    6               6                    ***0***             `uvm_object_utils(SPI_slave_cfg)
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.00%
+
+
+Condition Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Conditions                       2         0         2     0.00%
+
+================================Condition Details================================
+
+Condition Coverage for instance /SPI_slave_config_pkg --
+
+  File SPI_slave_cfg.sv
+----------------Focused Condition View-------------------
+Line       6 Item    1  (name != 0)
+Condition totals: 0 of 1 input term covered = 0.00%
+
+   Input Term   Covered  Reason for no coverage   Hint
+  -----------  --------  -----------------------  --------------
+  (name != 0)         N  No hits                  Hit '_0' and '_1'
+
+     Rows:       Hits  FEC Target            Non-masking condition(s)      
+ ---------  ---------  --------------------  -------------------------     
+  Row   1:    ***0***  (name != 0)_0         -                             
+  Row   2:    ***0***  (name != 0)_1         -                             
+
+----------------Focused Condition View-------------------
+Line       6 Item    2  (tmp_data__ != null)
+Condition totals: 0 of 1 input term covered = 0.00%
+
+            Input Term   Covered  Reason for no coverage   Hint
+           -----------  --------  -----------------------  --------------
+  (tmp_data__ != null)         N  No hits                  Hit '_0' and '_1'
+
+     Rows:       Hits  FEC Target              Non-masking condition(s)      
+ ---------  ---------  --------------------    -------------------------     
+  Row   1:    ***0***  (tmp_data__ != null)_0  -                             
+  Row   2:    ***0***  (tmp_data__ != null)_1  -                             
+
+
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                      11         1        10     9.09%
+
+================================Statement Details================================
+
+Statement Coverage for instance /SPI_slave_config_pkg --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File SPI_slave_cfg.sv
+    1                                                package SPI_slave_config_pkg;
+    2                                                    import uvm_pkg::*;
+    3                                                    `include "uvm_macros.svh" 
+    4                                                
+    5                                                    class SPI_slave_cfg extends uvm_object;
+    6               1                    ***0***             `uvm_object_utils(SPI_slave_cfg)
+    6               2                    ***0***     
+    6               3                    ***0***     
+    6               4                    ***0***     
+    6               5                    ***0***     
+    6               6                    ***0***     
+    6               7                    ***0***     
+    6               8                    ***0***     
+    6               9                    ***0***     
+    6              10                    ***0***     
+    7                                                        virtual SPI_slave_if SPI_vif;
+    8                                                
+    9                                                        function new(string name = "SPI_slave_cfg");
+    10              1                          1                 super.new(name);
+
+
+=================================================================================
+=== Instance: /SPI_slave_seq_item_pkg
+=== Design Unit: work.SPI_slave_seq_item_pkg
+=================================================================================
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                        13         5         8    38.46%
+
+================================Branch Details================================
+
+Branch Coverage for instance /SPI_slave_seq_item_pkg
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File SPI_slave_seq_item.sv
+------------------------------------IF Branch------------------------------------
+    7                                    ***0***     Count coming in to IF
+    7               1                    ***0***             `uvm_object_utils(SPI_slave_seq_item)
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.00%
+
+------------------------------------IF Branch------------------------------------
+    7                                      15495     Count coming in to IF
+    7               2                    ***0***             `uvm_object_utils(SPI_slave_seq_item)
+                                           15495     All False Count
+Branch totals: 1 hit of 2 branches = 50.00%
+
+------------------------------------IF Branch------------------------------------
+    7                                    ***0***     Count coming in to IF
+    7               3                    ***0***             `uvm_object_utils(SPI_slave_seq_item)
+    7               4                    ***0***             `uvm_object_utils(SPI_slave_seq_item)
+Branch totals: 0 hits of 2 branches = 0.00%
+
+------------------------------------IF Branch------------------------------------
+    7                                      15495     Count coming in to IF
+    7               5                    ***0***             `uvm_object_utils(SPI_slave_seq_item)
+                                           15495     All False Count
+Branch totals: 1 hit of 2 branches = 50.00%
+
+------------------------------------IF Branch------------------------------------
+    7                                    ***0***     Count coming in to IF
+    7               6                    ***0***             `uvm_object_utils(SPI_slave_seq_item)
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.00%
+
+------------------------------------IF Branch------------------------------------
+    47                                     15494     Count coming in to IF
+    47              1                        373             if (rst_n == 0) counter = 0;
+    48              1                       1139             else if (SS_n == 1) counter = 1;
+    49              1                      13982             else counter++;
+Branch totals: 3 hits of 3 branches = 100.00%
+
+
+Condition Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Conditions                       2         0         2     0.00%
+
+================================Condition Details================================
+
+Condition Coverage for instance /SPI_slave_seq_item_pkg --
+
+  File SPI_slave_seq_item.sv
+----------------Focused Condition View-------------------
+Line       7 Item    1  (name != 0)
+Condition totals: 0 of 1 input term covered = 0.00%
+
+   Input Term   Covered  Reason for no coverage   Hint
+  -----------  --------  -----------------------  --------------
+  (name != 0)         N  No hits                  Hit '_0' and '_1'
+
+     Rows:       Hits  FEC Target            Non-masking condition(s)      
+ ---------  ---------  --------------------  -------------------------     
+  Row   1:    ***0***  (name != 0)_0         -                             
+  Row   2:    ***0***  (name != 0)_1         -                             
+
+----------------Focused Condition View-------------------
+Line       7 Item    2  (tmp_data__ != null)
+Condition totals: 0 of 1 input term covered = 0.00%
+
+            Input Term   Covered  Reason for no coverage   Hint
+           -----------  --------  -----------------------  --------------
+  (tmp_data__ != null)         N  '_1' not hit             Hit '_1'
+
+     Rows:       Hits  FEC Target              Non-masking condition(s)      
+ ---------  ---------  --------------------    -------------------------     
+  Row   1:          1  (tmp_data__ != null)_0  -                             
+  Row   2:    ***0***  (tmp_data__ != null)_1  -                             
+
+
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                      17         7        10    41.17%
+
+================================Statement Details================================
+
+Statement Coverage for instance /SPI_slave_seq_item_pkg --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File SPI_slave_seq_item.sv
+    1                                                package SPI_slave_seq_item_pkg;
+    2                                                    import uvm_pkg::*;
+    3                                                    `include "uvm_macros.svh"
+    4                                                    import SPI_slave_shared_pkg::*;
+    5                                                
+    6                                                    class SPI_slave_seq_item extends uvm_sequence_item;
+    7               1                    ***0***             `uvm_object_utils(SPI_slave_seq_item)
+    7               2                    ***0***     
+    7               3                    ***0***     
+    7               4                    ***0***     
+    7               5                    ***0***     
+    7               6                      15495     
+    7               7                    ***0***     
+    7               8                    ***0***     
+    7               9                      15495     
+    7              10                    ***0***     
+    8                                                
+    9                                                        rand bit            rst_n, SS_n, tx_valid;
+    10                                                       rand bit            MOSI;
+    11                                                       rand bit [7:0]      tx_data;
+    12                                                       bit [9:0]           rx_data, rx_data_ref;
+    13                                                       bit                 rx_valid,rx_valid_ref, MISO, MISO_ref;
+    14              1                      30994             int                 counter = 0;
+    15                                                       SPI_slave_state_e   cs;
+    16                                                       rand bit [10:0]     array_for_MOSI;
+    17                                               
+    18                                                       function new(string name = "SPI_slave_seq_item");
+    19              1                      30994                 super.new(name);
+    20                                                       endfunction : new
+    21                                               
+    22                                                       function string convert2string();
+    23              1                    ***0***                 return $sformatf("%s rst_n=%b, SS_n=%b, MOSI=%b, tx_valid=%b, tx_data=0x%0b, MISO=%b, rx_valid=%b, rx_data=0x%0h",
+    24                                                                            super.convert2string(), rst_n, SS_n, MOSI, tx_valid, tx_data, MISO, rx_valid, rx_data);
+    25                                                       endfunction : convert2string
+    26                                               
+    27                                                       function string convert2string_stimulus();
+    28              1                    ***0***                 return $sformatf("rst_n=%b, SS_n=%b, MOSI=%b, tx_valid=%b, tx_data=0x%0b",
+    29                                                                            rst_n, SS_n, MOSI, tx_valid, tx_data);
+    30                                                       endfunction : convert2string_stimulus
+    31                                               
+    32                                                       constraint c_rst_n { rst_n dist {0 := 1, 1 := 40}; }
+    33                                               
+    34                                                       constraint c_SS_n { 
+    35                                                           if (cs == SPI_slave_state_e'(READ_DATA)) SS_n == (counter % 24 == 0);
+    36                                                           else SS_n == (counter % 14 == 0); 
+    37                                                           }
+    38                                                       constraint c_tx_valid { 
+    39                                                           if (cs == SPI_slave_state_e'(READ_DATA) && counter >= 14) tx_valid == 1; 
+    40                                                           else tx_valid == 0; 
+    41                                                           }
+    42                                                       constraint c_array_for_MOSI { 
+    43                                                           array_for_MOSI[10:8] inside {3'b000, 3'b001, 3'b110, 3'b111}; 
+    44                                                           }
+    45                                               
+    46                                                       function void post_randomize();
+    47              1                        373             if (rst_n == 0) counter = 0;
+    48              1                       1139             else if (SS_n == 1) counter = 1;
+    49              1                      13982             else counter++;
+
+
+=================================================================================
+=== Instance: /SPI_slave_sequencer_pkg
+=== Design Unit: work.SPI_slave_sequencer_pkg
+=================================================================================
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                       4         2         2    50.00%
+
+================================Statement Details================================
+
+Statement Coverage for instance /SPI_slave_sequencer_pkg --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File SPI_slave_sequencer.sv
+    1                                                package SPI_slave_sequencer_pkg;
+    2                                                    import uvm_pkg::*;
+    3                                                    `include "uvm_macros.svh"
+    4                                                    import SPI_slave_seq_item_pkg::*;
+    5                                                    import SPI_slave_config_pkg::*;
+    6                                                
+    7                                                    class SPI_slave_sequencer extends uvm_sequencer #(SPI_slave_seq_item);
+    8               1                    ***0***             `uvm_component_utils(SPI_slave_sequencer)
+    8               2                    ***0***     
+    8               3                          2     
+    9                                                        SPI_slave_cfg cfg;
+    10                                                       virtual SPI_slave_if sequencer_vif;
+    11                                               
+    12                                                       function new(string name, uvm_component parent);
+    13              1                          1                 super.new(name, parent);
+
+
+=================================================================================
+=== Instance: /SPI_slave_reset_seq_pkg
+=== Design Unit: work.SPI_slave_reset_seq_pkg
+=================================================================================
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                        14         3        11    21.42%
+
+================================Branch Details================================
+
+Branch Coverage for instance /SPI_slave_reset_seq_pkg
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File SPI_slave_reset_seq.sv
+------------------------------------IF Branch------------------------------------
+    8                                    ***0***     Count coming in to IF
+    8               1                    ***0***             `uvm_object_utils(SPI_slave_reset_seq)
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.00%
+
+------------------------------------IF Branch------------------------------------
+    8                                          1     Count coming in to IF
+    8               2                    ***0***             `uvm_object_utils(SPI_slave_reset_seq)
+                                               1     All False Count
+Branch totals: 1 hit of 2 branches = 50.00%
+
+------------------------------------IF Branch------------------------------------
+    8                                    ***0***     Count coming in to IF
+    8               3                    ***0***             `uvm_object_utils(SPI_slave_reset_seq)
+    8               4                    ***0***             `uvm_object_utils(SPI_slave_reset_seq)
+Branch totals: 0 hits of 2 branches = 0.00%
+
+------------------------------------IF Branch------------------------------------
+    8                                          1     Count coming in to IF
+    8               5                    ***0***             `uvm_object_utils(SPI_slave_reset_seq)
+                                               1     All False Count
+Branch totals: 1 hit of 2 branches = 50.00%
+
+------------------------------------IF Branch------------------------------------
+    8                                    ***0***     Count coming in to IF
+    8               6                    ***0***             `uvm_object_utils(SPI_slave_reset_seq)
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.00%
+
+------------------------------------IF Branch------------------------------------
+    9                                          1     Count coming in to IF
+    9               1                    ***0***             `uvm_declare_p_sequencer (SPI_slave_sequencer) 
+                                               1     All False Count
+Branch totals: 1 hit of 2 branches = 50.00%
+
+------------------------------------IF Branch------------------------------------
+    9                                    ***0***     Count coming in to IF
+    9               2                    ***0***             `uvm_declare_p_sequencer (SPI_slave_sequencer) 
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.00%
+
+
+Condition Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Conditions                       2         0         2     0.00%
+
+================================Condition Details================================
+
+Condition Coverage for instance /SPI_slave_reset_seq_pkg --
+
+  File SPI_slave_reset_seq.sv
+----------------Focused Condition View-------------------
+Line       8 Item    1  (name != 0)
+Condition totals: 0 of 1 input term covered = 0.00%
+
+   Input Term   Covered  Reason for no coverage   Hint
+  -----------  --------  -----------------------  --------------
+  (name != 0)         N  No hits                  Hit '_0' and '_1'
+
+     Rows:       Hits  FEC Target            Non-masking condition(s)      
+ ---------  ---------  --------------------  -------------------------     
+  Row   1:    ***0***  (name != 0)_0         -                             
+  Row   2:    ***0***  (name != 0)_1         -                             
+
+----------------Focused Condition View-------------------
+Line       8 Item    2  (tmp_data__ != null)
+Condition totals: 0 of 1 input term covered = 0.00%
+
+            Input Term   Covered  Reason for no coverage   Hint
+           -----------  --------  -----------------------  --------------
+  (tmp_data__ != null)         N  '_1' not hit             Hit '_1'
+
+     Rows:       Hits  FEC Target              Non-masking condition(s)      
+ ---------  ---------  --------------------    -------------------------     
+  Row   1:          1  (tmp_data__ != null)_0  -                             
+  Row   2:    ***0***  (tmp_data__ != null)_1  -                             
+
+
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                      22        13         9    59.09%
+
+================================Statement Details================================
+
+Statement Coverage for instance /SPI_slave_reset_seq_pkg --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File SPI_slave_reset_seq.sv
+    1                                                package SPI_slave_reset_seq_pkg;
+    2                                                    import uvm_pkg::*;
+    3                                                    `include "uvm_macros.svh"
+    4                                                    import SPI_slave_seq_item_pkg::*;
+    5                                                    import SPI_slave_sequencer_pkg::*;
+    6                                                
+    7                                                    class SPI_slave_reset_seq extends uvm_sequence #(SPI_slave_seq_item);
+    8               1                    ***0***             `uvm_object_utils(SPI_slave_reset_seq)
+    8               2                    ***0***     
+    8               3                    ***0***     
+    8               4                    ***0***     
+    8               5                    ***0***     
+    8               6                          1     
+    8               7                    ***0***     
+    8               8                    ***0***     
+    8               9                          1     
+    8              10                    ***0***     
+    9               1                          1             `uvm_declare_p_sequencer (SPI_slave_sequencer) 
+    9               2                    ***0***     
+    10                                                       /*This macro gives a handle to the sequencer it’s running on.
+    11                                                         Lets the sequence access custom fields/methods on the sequencer.*/
+    12                                                       SPI_slave_seq_item item;
+    13                                               
+    14                                                       function new(string name = "SPI_slave_reset_seq");
+    15              1                          1                 super.new(name);
+    16                                                       endfunction : new
+    17                                               
+    18                                                       task body();
+    19              1                          1                 item = SPI_slave_seq_item::type_id::create("item");
+    20              1                          1                     start_item(item);
+    21              1                          1                     item.rst_n = 0;
+    22              1                          1                     item.SS_n = 1;
+    23              1                          1                     item.MOSI = 0;
+    24              1                          1                     item.tx_valid = 0;
+    25              1                          1                     item.tx_data = 0;
+    26              1                          1                     item.array_for_MOSI = 0;
+    27              1                          1                     finish_item(item);
+
+
+=================================================================================
+=== Instance: /SPI_slave_main_seq_pkg
+=== Design Unit: work.SPI_slave_main_seq_pkg
+=================================================================================
+
+Assertion Coverage:
+    Assertions                       3         3         0   100.00%
+--------------------------------------------------------------------
+Name                 File(Line)                   Failure      Pass 
+                                                  Count        Count
+--------------------------------------------------------------------
+/SPI_slave_main_seq_pkg/SPI_slave_main_seq/body/#anonblk#223898391#22#4#/#ublk#223898391#27/immed__29
+                     SPI_slave_main_seq.sv(29)          0          1
+/SPI_slave_main_seq_pkg/SPI_slave_main_seq/body/#anonblk#223898391#22#4#/#ublk#223898391#33/immed__35
+                     SPI_slave_main_seq.sv(35)          0          1
+/SPI_slave_main_seq_pkg/SPI_slave_main_seq/body/#anonblk#223898391#22#4#/#ublk#223898391#39/immed__41
+                     SPI_slave_main_seq.sv(41)          0          1
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                        19         8        11    42.10%
+
+================================Branch Details================================
+
+Branch Coverage for instance /SPI_slave_main_seq_pkg
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File SPI_slave_main_seq.sv
+------------------------------------IF Branch------------------------------------
+    9                                    ***0***     Count coming in to IF
+    9               1                    ***0***             `uvm_object_utils(SPI_slave_main_seq)
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.00%
+
+------------------------------------IF Branch------------------------------------
+    9                                          1     Count coming in to IF
+    9               2                    ***0***             `uvm_object_utils(SPI_slave_main_seq)
+                                               1     All False Count
+Branch totals: 1 hit of 2 branches = 50.00%
+
+------------------------------------IF Branch------------------------------------
+    9                                    ***0***     Count coming in to IF
+    9               3                    ***0***             `uvm_object_utils(SPI_slave_main_seq)
+    9               4                    ***0***             `uvm_object_utils(SPI_slave_main_seq)
+Branch totals: 0 hits of 2 branches = 0.00%
+
+------------------------------------IF Branch------------------------------------
+    9                                          1     Count coming in to IF
+    9               5                    ***0***             `uvm_object_utils(SPI_slave_main_seq)
+                                               1     All False Count
+Branch totals: 1 hit of 2 branches = 50.00%
+
+------------------------------------IF Branch------------------------------------
+    9                                    ***0***     Count coming in to IF
+    9               6                    ***0***             `uvm_object_utils(SPI_slave_main_seq)
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.00%
+
+------------------------------------IF Branch------------------------------------
+    10                                         1     Count coming in to IF
+    10              1                    ***0***             `uvm_declare_p_sequencer (SPI_slave_sequencer) 
+                                               1     All False Count
+Branch totals: 1 hit of 2 branches = 50.00%
+
+------------------------------------IF Branch------------------------------------
+    10                                   ***0***     Count coming in to IF
+    10              2                    ***0***             `uvm_declare_p_sequencer (SPI_slave_sequencer) 
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.00%
+
+------------------------------------IF Branch------------------------------------
+    24                                     15494     Count coming in to IF
+    24              1                       1513                         if (item.tx_valid) item.tx_data.rand_mode(0);
+    25              1                      13981                         else item.tx_data.rand_mode(1);
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    27                                     15494     Count coming in to IF
+    27              1                       1170                         if (item.SS_n == 1) begin 
+    33              1                        343                         else if (item.cs == IDLE) begin
+    39              1                      13981                         else begin
+Branch totals: 3 hits of 3 branches = 100.00%
+
+
+Condition Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Conditions                       3         1         2    33.33%
+
+================================Condition Details================================
+
+Condition Coverage for instance /SPI_slave_main_seq_pkg --
+
+  File SPI_slave_main_seq.sv
+----------------Focused Condition View-------------------
+Line       9 Item    1  (name != 0)
+Condition totals: 0 of 1 input term covered = 0.00%
+
+   Input Term   Covered  Reason for no coverage   Hint
+  -----------  --------  -----------------------  --------------
+  (name != 0)         N  No hits                  Hit '_0' and '_1'
+
+     Rows:       Hits  FEC Target            Non-masking condition(s)      
+ ---------  ---------  --------------------  -------------------------     
+  Row   1:    ***0***  (name != 0)_0         -                             
+  Row   2:    ***0***  (name != 0)_1         -                             
+
+----------------Focused Condition View-------------------
+Line       9 Item    2  (tmp_data__ != null)
+Condition totals: 0 of 1 input term covered = 0.00%
+
+            Input Term   Covered  Reason for no coverage   Hint
+           -----------  --------  -----------------------  --------------
+  (tmp_data__ != null)         N  '_1' not hit             Hit '_1'
+
+     Rows:       Hits  FEC Target              Non-masking condition(s)      
+ ---------  ---------  --------------------    -------------------------     
+  Row   1:          1  (tmp_data__ != null)_0  -                             
+  Row   2:    ***0***  (tmp_data__ != null)_1  -                             
+
+----------------Focused Condition View-------------------
+Line       33 Item    1  (this.item.cs == IDLE)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+              Input Term   Covered  Reason for no coverage   Hint
+             -----------  --------  -----------------------  --------------
+  (this.item.cs == IDLE)         Y
+
+     Rows:       Hits  FEC Target                Non-masking condition(s)      
+ ---------  ---------  --------------------      -------------------------     
+  Row   1:          1  (this.item.cs == IDLE)_0  -                             
+  Row   2:          1  (this.item.cs == IDLE)_1  -                             
+
+
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                      29        20         9    68.96%
+
+================================Statement Details================================
+
+Statement Coverage for instance /SPI_slave_main_seq_pkg --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File SPI_slave_main_seq.sv
+    1                                                package SPI_slave_main_seq_pkg;
+    2                                                    import uvm_pkg::*;
+    3                                                    `include "uvm_macros.svh"
+    4                                                    import SPI_slave_seq_item_pkg::*;
+    5                                                    import SPI_slave_sequencer_pkg::*;
+    6                                                    import SPI_slave_shared_pkg::*;
+    7                                                
+    8                                                    class SPI_slave_main_seq extends uvm_sequence #(SPI_slave_seq_item);
+    9               1                    ***0***             `uvm_object_utils(SPI_slave_main_seq)
+    9               2                    ***0***     
+    9               3                    ***0***     
+    9               4                    ***0***     
+    9               5                    ***0***     
+    9               6                          1     
+    9               7                    ***0***     
+    9               8                    ***0***     
+    9               9                          1     
+    9              10                    ***0***     
+    10              1                          1             `uvm_declare_p_sequencer (SPI_slave_sequencer) 
+    10              2                    ***0***     
+    11                                                       /*This macro gives a handle to the sequencer it’s running on.
+    12                                                         Lets the sequence access custom fields/methods on the sequencer.*/
+    13                                                       SPI_slave_seq_item item;
+    14                                               
+    15                                                       function new(string name = "SPI_slave_main_seq");
+    16              1                          1                 super.new(name);
+    17                                                       endfunction : new
+    18                                               
+    19                                                       task body();
+    20              1                          1                 item = SPI_slave_seq_item::type_id::create("item");
+    21              1                       1000                 repeat (1000) begin
+    22              1                       1000                     for (int i=10; i>=0; i--) begin
+    22              2                      15494     
+    23              1                      15494                         start_item(item);
+    24              1                       1513                         if (item.tx_valid) item.tx_data.rand_mode(0);
+    25              1                      13981                         else item.tx_data.rand_mode(1);
+    26              1                      15494                         item.cs = p_sequencer.sequencer_vif.cs;
+    27                                                                   if (item.SS_n == 1) begin 
+    28              1                       1170                             item.array_for_MOSI.rand_mode(1);
+    29                                                                       assert(item.randomize());
+    30              1                       1170                             finish_item(item);
+    31              1                       1170                             i = 11;
+    32                                                                   end
+    33                                                                   else if (item.cs == IDLE) begin
+    34              1                        343                             item.array_for_MOSI.rand_mode(0);
+    35                                                                       assert(item.randomize());
+    36              1                        343                             finish_item(item);
+    37              1                        343                             i = 11;
+    38                                                                   end
+    39                                                                   else begin
+    40              1                      13981                             item.array_for_MOSI.rand_mode(0);
+    41                                                                       assert(item.randomize() with { item.MOSI == item.array_for_MOSI[i]; });
+    42              1                      13981                             finish_item(item);
+
+
+=================================================================================
+=== Instance: /SPI_slave_coverage_pkg
+=== Design Unit: work.SPI_slave_coverage_pkg
+=================================================================================
+
+Covergroup Coverage:
+    Covergroups                      1        na        na   100.00%
+        Coverpoints/Crosses          4        na        na        na
+            Covergroup Bins         28        28         0   100.00%
+----------------------------------------------------------------------------------------------------------
+Covergroup                                             Metric       Goal       Bins    Status               
+                                                                                                         
+----------------------------------------------------------------------------------------------------------
+ TYPE /SPI_slave_coverage_pkg/SPI_slave_coverage/cg_SPI_slave 
+                                                      100.00%        100          -    Covered              
+    covered/total bins:                                    28         28          -                      
+    missing/total bins:                                     0         28          -                      
+    % Hit:                                            100.00%        100          -                      
+    Coverpoint cp_rxdata                              100.00%        100          -    Covered              
+        covered/total bins:                                17         17          -                      
+        missing/total bins:                                 0         17          -                      
+        % Hit:                                        100.00%        100          -                      
+    Coverpoint cp_SS_n                                100.00%        100          -    Covered              
+        covered/total bins:                                 3          3          -                      
+        missing/total bins:                                 0          3          -                      
+        % Hit:                                        100.00%        100          -                      
+    Coverpoint cp_MOSI                                100.00%        100          -    Covered              
+        covered/total bins:                                 4          4          -                      
+        missing/total bins:                                 0          4          -                      
+        % Hit:                                        100.00%        100          -                      
+    Cross cross_MOSI_SS_n                             100.00%        100          -    Covered              
+        covered/total bins:                                 4          4          -                      
+        missing/total bins:                                 0          4          -                      
+        % Hit:                                        100.00%        100          -                      
+ Covergroup instance \/SPI_slave_coverage_pkg::SPI_slave_coverage::cg_SPI_slave  
+                                                      100.00%        100          -    Covered              
+    covered/total bins:                                    28         28          -                      
+    missing/total bins:                                     0         28          -                      
+    % Hit:                                            100.00%        100          -                      
+    Coverpoint cp_rxdata                              100.00%        100          -    Covered              
+        covered/total bins:                                17         17          -                      
+        missing/total bins:                                 0         17          -                      
+        % Hit:                                        100.00%        100          -                      
+        ignore_bin rx_data_bins_ignored[0=>3]               0                     -    ZERO                 
+        ignore_bin rx_data_bins_ignored[2=>1]               0                     -    ZERO                 
+        ignore_bin rx_data_bins_ignored[1=>2]               0                     -    ZERO                 
+        bin all_values[0]                                4674          1          -    Covered              
+        bin all_values[1]                                2968          1          -    Covered              
+        bin all_values[2]                                3848          1          -    Covered              
+        bin all_values[3]                                4005          1          -    Covered              
+        bin all_transitions[0=>0]                        4229          1          -    Covered              
+        bin all_transitions[0=>1]                         167          1          -    Covered              
+        bin all_transitions[0=>2]                         278          1          -    Covered              
+        bin all_transitions[1=>0]                         166          1          -    Covered              
+        bin all_transitions[1=>1]                        2708          1          -    Covered              
+        bin all_transitions[1=>3]                          94          1          -    Covered              
+        bin all_transitions[2=>0]                         178          1          -    Covered              
+        bin all_transitions[2=>2]                        3490          1          -    Covered              
+        bin all_transitions[2=>3]                         180          1          -    Covered              
+        bin all_transitions[3=>0]                         100          1          -    Covered              
+        bin all_transitions[3=>1]                          93          1          -    Covered              
+        bin all_transitions[3=>2]                          80          1          -    Covered              
+        bin all_transitions[3=>3]                        3731          1          -    Covered              
+    Coverpoint cp_SS_n                                100.00%        100          -    Covered              
+        covered/total bins:                                 3          3          -                      
+        missing/total bins:                                 0          3          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin SS_n_OTHER                                    700          1          -    Covered              
+        bin SS_n_READ_DATA                                125          1          -    Covered              
+        bin SS_n_one2zero                                1139          1          -    Covered              
+    Coverpoint cp_MOSI                                100.00%        100          -    Covered              
+        covered/total bins:                                 4          4          -                      
+        missing/total bins:                                 0          4          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin write_address                                2358          1          -    Covered              
+        bin write_data                                   1908          1          -    Covered              
+        bin read_address                                 1978          1          -    Covered              
+        bin read_data                                    2488          1          -    Covered              
+    Cross cross_MOSI_SS_n                             100.00%        100          -    Covered              
+        covered/total bins:                                 4          4          -                      
+        missing/total bins:                                 0          4          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin Read_data_SS_n_one2zero                   201          1          -    Covered              
+            bin Write_data_SS_n_one2zero                  211          1          -    Covered              
+            bin Read_address_SS_n_one2zero                211          1          -    Covered              
+            bin Write_address_SS_n_one2zero               262          1          -    Covered              
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                      14        12         2    85.71%
+
+================================Statement Details================================
+
+Statement Coverage for instance /SPI_slave_coverage_pkg --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File SPI_slave_coverage.sv
+    1                                                package SPI_slave_coverage_pkg;
+    2                                                    import uvm_pkg::*;
+    3                                                    `include "uvm_macros.svh"
+    4                                                    import SPI_slave_seq_item_pkg::*;
+    5                                                    import SPI_slave_shared_pkg::*;
+    6                                                
+    7                                                    class SPI_slave_coverage extends uvm_component;
+    8               1                    ***0***             `uvm_component_utils(SPI_slave_coverage)
+    8               2                    ***0***     
+    8               3                          2     
+    9                                                        uvm_analysis_export #(SPI_slave_seq_item) cov_export;
+    10                                                       uvm_tlm_analysis_fifo #(SPI_slave_seq_item) cov_fifo;
+    11                                                       SPI_slave_seq_item cov_item;
+    12                                               
+    13                                                       // Functional Coverage
+    14                                                       covergroup cg_SPI_slave;
+    15                                                           cp_rxdata: coverpoint cov_item.rx_data[9:8] {
+    16                                                               bins all_values[] = {[0:3]};
+    17                                                               bins all_transitions[] = (0 => 0), (0 => 1), (0 => 2), (0 => 3),
+    18                                                                                     (1 => 0), (1 => 1), (1 => 2), (1 => 3),
+    19                                                                                     (2 => 0), (2 => 1), (2 => 2), (2 => 3),
+    20                                                                                     (3 => 0), (3 => 1), (3 => 2), (3 => 3);
+    21                                                               ignore_bins rx_data_bins_ignored[] = (0 => 3),(2 => 1),(1 => 2);// Ignore invalid transactions as they require multiple bit toggles at same cycle
+    22                                                           }
+    23                                                           
+    24                                                           cp_SS_n: coverpoint cov_item.SS_n {
+    25                                                               bins SS_n_OTHER = (1=> 0[*13] => 1);
+    26                                                               bins SS_n_READ_DATA = (1=> 0[*23] => 1);
+    27                                                               bins SS_n_one2zero = (1 => 0);
+    28                                                           }
+    29                                                           cp_MOSI: coverpoint cov_item.MOSI {
+    30                                                               bins write_address = (0=>0=>0);
+    31                                                               bins write_data = (0=>0=>1);
+    32                                                               bins read_address = (1=>1=>0);
+    33                                                               bins read_data = (1=>1=>1);
+    34                                                           }
+    35                                                           cross_MOSI_SS_n: cross cp_MOSI, cp_SS_n {
+    36                                                               option.cross_auto_bin_max = 0;
+    37                                                               bins Read_data_SS_n_one2zero = binsof(cp_MOSI.read_data) && binsof(cp_SS_n.SS_n_one2zero);
+    38                                                               bins Write_data_SS_n_one2zero = binsof(cp_MOSI.write_data) && binsof(cp_SS_n.SS_n_one2zero);
+    39                                                               bins Read_address_SS_n_one2zero = binsof(cp_MOSI.read_address) && binsof(cp_SS_n.SS_n_one2zero);
+    40                                                               bins Write_address_SS_n_one2zero = binsof(cp_MOSI.write_address) && binsof(cp_SS_n.SS_n_one2zero);
+    41                                                           }
+    42                                                       endgroup : cg_SPI_slave
+    43                                               
+    44                                                       function new(string name = "SPI_slave_coverage", uvm_component parent = null);
+    45              1                          1                 super.new(name, parent);
+    46              1                          1                 cg_SPI_slave = new();
+    47                                                       endfunction
+    48                                               
+    49                                                       function void build_phase(uvm_phase phase);
+    50              1                          1                 super.build_phase(phase);
+    51              1                          1                 cov_export = new("cov_export", this);
+    52              1                          1                 cov_fifo = new("cov_fifo", this);
+    53                                                       endfunction : build_phase
+    54                                               
+    55                                                       function void connect_phase(uvm_phase phase);
+    56              1                          1                 super.connect_phase(phase);
+    57              1                          1                 cov_export.connect(cov_fifo.analysis_export);
+    58                                                       endfunction : connect_phase
+    59                                               
+    60                                                       task run_phase(uvm_phase phase);
+    61              1                          1                 super.run_phase(phase);
+    62              1                          1                 forever begin
+    63              1                      15496                     cov_fifo.get(cov_item);
+    64              1                      15495                     cg_SPI_slave.sample();
+
+
+=================================================================================
+=== Instance: /SPI_slave_scoreboard_pkg
+=== Design Unit: work.SPI_slave_scoreboard_pkg
+=================================================================================
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                         8         3         5    37.50%
+
+================================Branch Details================================
+
+Branch Coverage for instance /SPI_slave_scoreboard_pkg
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File SPI_slave_scoreboard.sv
+------------------------------------IF Branch------------------------------------
+    32                                     15495     Count coming in to IF
+    32              1                    ***0***                     if (seq_item_sb.rx_data !== seq_item_sb.rx_data_ref || seq_item_sb.MISO !== seq_item_sb.MISO_ref || seq_item_sb.rx_valid !== seq_item_sb.rx_valid_ref) 
+    39              1                      15495                     else begin
+Branch totals: 1 hit of 2 branches = 50.00%
+
+------------------------------------IF Branch------------------------------------
+    34                                   ***0***     Count coming in to IF
+    34              1                    ***0***                         `uvm_error("run_phase", $sformatf("Mismatch: rx_data=%0d, rx_data_ref=%0d, MISO=%0b, MISO_ref=%0b, rx_valid=%0b, rx_valid_ref=%0b, %s",
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.00%
+
+------------------------------------IF Branch------------------------------------
+    40                                     15495     Count coming in to IF
+    40              1                    ***0***                         `uvm_info("run_phase", $sformatf("Match: rx_data=%0d, MISO=%0b, rx_valid=%0b",
+                                           15495     All False Count
+Branch totals: 1 hit of 2 branches = 50.00%
+
+------------------------------------IF Branch------------------------------------
+    49                                         1     Count coming in to IF
+    49              1                          1                 `uvm_info("report_phase", $sformatf("Total Correct: %0d, Total Errors: %0d", correct_count, error_count), UVM_MEDIUM)
+                                         ***0***     All False Count
+Branch totals: 1 hit of 2 branches = 50.00%
+
+
+Condition Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Conditions                       3         0         3     0.00%
+
+================================Condition Details================================
+
+Condition Coverage for instance /SPI_slave_scoreboard_pkg --
+
+  File SPI_slave_scoreboard.sv
+----------------Focused Condition View-------------------
+Line       32 Item    1  ((this.seq_item_sb.rx_data !== this.seq_item_sb.rx_data_ref) || (this.seq_item_sb.MISO !== this.seq_item_sb.MISO_ref) || (this.seq_item_sb.rx_valid !== this.seq_item_sb.rx_valid_ref))
+Condition totals: 0 of 3 input terms covered = 0.00%
+
+                                                     Input Term   Covered  Reason for no coverage   Hint
+                                                    -----------  --------  -----------------------  --------------
+    (this.seq_item_sb.rx_data !== this.seq_item_sb.rx_data_ref)         N  '_1' not hit             Hit '_1'
+          (this.seq_item_sb.MISO !== this.seq_item_sb.MISO_ref)         N  '_1' not hit             Hit '_1'
+  (this.seq_item_sb.rx_valid !== this.seq_item_sb.rx_valid_ref)         N  '_1' not hit             Hit '_1'
+
+     Rows:       Hits  FEC Target                                                       Non-masking condition(s)      
+ ---------  ---------  --------------------                                             -------------------------     
+  Row   1:          1  (this.seq_item_sb.rx_data !== this.seq_item_sb.rx_data_ref)_0    ~((this.seq_item_sb.MISO !== this.seq_item_sb.MISO_ref) || (this.seq_item_sb.rx_valid !== this.seq_item_sb.rx_valid_ref))
+  Row   2:    ***0***  (this.seq_item_sb.rx_data !== this.seq_item_sb.rx_data_ref)_1    -                             
+  Row   3:          1  (this.seq_item_sb.MISO !== this.seq_item_sb.MISO_ref)_0          (~(this.seq_item_sb.rx_data !== this.seq_item_sb.rx_data_ref) && ~(this.seq_item_sb.rx_valid !== this.seq_item_sb.rx_valid_ref))
+  Row   4:    ***0***  (this.seq_item_sb.MISO !== this.seq_item_sb.MISO_ref)_1          ~(this.seq_item_sb.rx_data !== this.seq_item_sb.rx_data_ref)
+  Row   5:          1  (this.seq_item_sb.rx_valid !== this.seq_item_sb.rx_valid_ref)_0  (~(this.seq_item_sb.rx_data !== this.seq_item_sb.rx_data_ref) && ~(this.seq_item_sb.MISO !== this.seq_item_sb.MISO_ref))
+  Row   6:    ***0***  (this.seq_item_sb.rx_valid !== this.seq_item_sb.rx_valid_ref)_1  (~(this.seq_item_sb.rx_data !== this.seq_item_sb.rx_data_ref) && ~(this.seq_item_sb.MISO !== this.seq_item_sb.MISO_ref))
+
+
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                      19        14         5    73.68%
+
+================================Statement Details================================
+
+Statement Coverage for instance /SPI_slave_scoreboard_pkg --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File SPI_slave_scoreboard.sv
+    1                                                package SPI_slave_scoreboard_pkg;
+    2                                                    import uvm_pkg::*;
+    3                                                    `include "uvm_macros.svh"
+    4                                                    import SPI_slave_seq_item_pkg::*;
+    5                                                
+    6                                                    class SPI_slave_scoreboard extends uvm_scoreboard;
+    7               1                    ***0***             `uvm_component_utils(SPI_slave_scoreboard)
+    7               2                    ***0***     
+    7               3                          2     
+    8                                                        uvm_analysis_export #(SPI_slave_seq_item) sb_export;
+    9                                                        uvm_tlm_analysis_fifo #(SPI_slave_seq_item) sb_fifo;
+    10                                                       SPI_slave_seq_item seq_item_sb;
+    11                                               
+    12              1                          1             int error_count =0; int correct_count=0;
+    12              2                          1     
+    13                                               
+    14                                                       function new(string name = "SPI_slave_scoreboard", uvm_component parent = null);
+    15              1                          1                 super.new(name, parent);
+    16                                                       endfunction
+    17                                               
+    18                                                       function void build_phase(uvm_phase phase);
+    19              1                          1                 super.build_phase(phase);
+    20              1                          1                 sb_export = new("sb_export", this);
+    21              1                          1                 sb_fifo = new("sb_fifo", this);
+    22                                                       endfunction
+    23                                               
+    24                                                       function void connect_phase(uvm_phase phase);
+    25              1                          1                 super.connect_phase(phase);
+    26              1                          1                 sb_export.connect(sb_fifo.analysis_export);
+    27                                                       endfunction
+    28                                               
+    29                                                       task run_phase(uvm_phase phase);
+    30              1                          1                 forever begin
+    31              1                      15496                     sb_fifo.get(seq_item_sb);
+    32                                                               if (seq_item_sb.rx_data !== seq_item_sb.rx_data_ref || seq_item_sb.MISO !== seq_item_sb.MISO_ref || seq_item_sb.rx_valid !== seq_item_sb.rx_valid_ref) 
+    33                                                               begin
+    34              1                    ***0***                         `uvm_error("run_phase", $sformatf("Mismatch: rx_data=%0d, rx_data_ref=%0d, MISO=%0b, MISO_ref=%0b, rx_valid=%0b, rx_valid_ref=%0b, %s",
+    35                                                                    seq_item_sb.rx_data, seq_item_sb.rx_data_ref, seq_item_sb.MISO, seq_item_sb.MISO_ref
+    36                                                                    , seq_item_sb.rx_valid, seq_item_sb.rx_valid_ref, seq_item_sb.convert2string_stimulus()))
+    37              1                    ***0***                         error_count++;
+    38                                                               end
+    39                                                               else begin
+    40              1                    ***0***                         `uvm_info("run_phase", $sformatf("Match: rx_data=%0d, MISO=%0b, rx_valid=%0b",
+    41                                                                   seq_item_sb.rx_data, seq_item_sb.MISO, seq_item_sb.rx_valid), UVM_HIGH)
+    42              1                      15495                         correct_count++;
+    43                                                               end
+    44                                                           end
+    45                                                       endtask
+    46                                               
+    47                                                       function void report_phase(uvm_phase phase);
+    48              1                          1                 super.report_phase(phase);
+    49              1                          1                 `uvm_info("report_phase", $sformatf("Total Correct: %0d, Total Errors: %0d", correct_count, error_count), UVM_MEDIUM)
+
+
+=================================================================================
+=== Instance: /SPI_slave_monitor_pkg
+=== Design Unit: work.SPI_slave_monitor_pkg
+=================================================================================
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                         2         1         1    50.00%
+
+================================Branch Details================================
+
+Branch Coverage for instance /SPI_slave_monitor_pkg
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File SPI_slave_monitor.sv
+------------------------------------IF Branch------------------------------------
+    42                                     15495     Count coming in to IF
+    42              1                    ***0***                     `uvm_info("run_phase", rsp_seq_item.convert2string(), UVM_HIGH)
+                                           15495     All False Count
+Branch totals: 1 hit of 2 branches = 50.00%
+
+
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                      24        21         3    87.50%
+
+================================Statement Details================================
+
+Statement Coverage for instance /SPI_slave_monitor_pkg --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File SPI_slave_monitor.sv
+    1                                                package SPI_slave_monitor_pkg;
+    2                                                    import uvm_pkg::*;
+    3                                                    `include "uvm_macros.svh"
+    4                                                    import SPI_slave_seq_item_pkg::*;
+    5                                                
+    6                                                    class SPI_slave_monitor extends uvm_monitor;
+    7               1                    ***0***             `uvm_component_utils(SPI_slave_monitor)
+    7               2                    ***0***     
+    7               3                          2     
+    8                                                
+    9                                                        virtual SPI_slave_if monitor_vif;
+    10                                                       SPI_slave_seq_item rsp_seq_item;
+    11                                                       uvm_analysis_port #(SPI_slave_seq_item) monitor_ap;
+    12                                               
+    13                                                       function new(string name = "SPI_slave_monitor", uvm_component parent = null);
+    14              1                          1                 super.new(name, parent);
+    15                                                       endfunction : new
+    16                                               
+    17                                                       function void build_phase(uvm_phase phase);
+    18              1                          1                 super.build_phase(phase);
+    19              1                          1                 monitor_ap = new("monitor_ap", this);
+    20                                                       endfunction : build_phase
+    21                                               
+    22                                                       task run_phase(uvm_phase phase);
+    23              1                          1                 super.run_phase(phase);
+    24              1                          1                 forever begin
+    25              1                      15496                     rsp_seq_item = SPI_slave_seq_item::type_id::create("rsp_seq_item");
+    26                                               
+    27              1                      15496                     @(negedge monitor_vif.clk);
+    28              1                      15495                     rsp_seq_item.SS_n          = monitor_vif.SS_n;
+    29              1                      15495                     rsp_seq_item.rst_n         = monitor_vif.rst_n;
+    30              1                      15495                     rsp_seq_item.MOSI          = monitor_vif.MOSI;
+    31              1                      15495                     rsp_seq_item.tx_data       = monitor_vif.tx_data;
+    32              1                      15495                     rsp_seq_item.tx_valid      = monitor_vif.tx_valid;
+    33              1                      15495                     rsp_seq_item.rx_data       = monitor_vif.rx_data;
+    34              1                      15495                     rsp_seq_item.rx_data_ref   = monitor_vif.rx_data_ref;
+    35              1                      15495                     rsp_seq_item.MISO          = monitor_vif.MISO;
+    36              1                      15495                     rsp_seq_item.MISO_ref      = monitor_vif.MISO_ref;
+    37              1                      15495                     rsp_seq_item.rx_valid      = monitor_vif.rx_valid;
+    38              1                      15495                     rsp_seq_item.rx_valid_ref  = monitor_vif.rx_valid_ref;
+    39              1                      15495                     rsp_seq_item.cs            = monitor_vif.cs;
+    40                                               
+    41              1                      15495                     monitor_ap.write(rsp_seq_item);
+    42              1                    ***0***                     `uvm_info("run_phase", rsp_seq_item.convert2string(), UVM_HIGH)
+
+
+=================================================================================
+=== Instance: /SPI_slave_driver_pkg
+=== Design Unit: work.SPI_slave_driver_pkg
+=================================================================================
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                         2         1         1    50.00%
+
+================================Branch Details================================
+
+Branch Coverage for instance /SPI_slave_driver_pkg
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File SPI_slave_driver.sv
+------------------------------------IF Branch------------------------------------
+    31                                     15495     Count coming in to IF
+    31              1                    ***0***                     `uvm_info("run_phase", stim_seq_item.convert2string_stimulus(), UVM_HIGH)
+                                           15495     All False Count
+Branch totals: 1 hit of 2 branches = 50.00%
+
+
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                      17        14         3    82.35%
+
+================================Statement Details================================
+
+Statement Coverage for instance /SPI_slave_driver_pkg --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File SPI_slave_driver.sv
+    1                                                package SPI_slave_driver_pkg;
+    2                                                    import uvm_pkg::*;
+    3                                                    `include "uvm_macros.svh"
+    4                                                    import SPI_slave_seq_item_pkg::*;
+    5                                                
+    6                                                    class SPI_slave_driver extends uvm_driver #(SPI_slave_seq_item);
+    7               1                    ***0***             `uvm_component_utils(SPI_slave_driver)
+    7               2                    ***0***     
+    7               3                          2     
+    8                                                
+    9                                                        virtual SPI_slave_if driver_vif;
+    10                                                       SPI_slave_seq_item stim_seq_item;
+    11                                               
+    12                                                       function new(string name = "SPI_slave_driver", uvm_component parent = null);
+    13              1                          1                 super.new(name, parent);
+    14                                                       endfunction : new
+    15                                               
+    16                                                       task run_phase(uvm_phase phase);
+    17              1                          1                 super.run_phase(phase);
+    18              1                          1                 forever begin
+    19              1                      15496                     stim_seq_item = SPI_slave_seq_item::type_id::create("stim_seq_item");
+    20              1                      15496                     seq_item_port.get_next_item(stim_seq_item);
+    21                                               
+    22              1                      15495                     driver_vif.SS_n        = stim_seq_item.SS_n;
+    23              1                      15495                     driver_vif.rst_n       = stim_seq_item.rst_n;
+    24              1                      15495                     driver_vif.MOSI        = stim_seq_item.MOSI;
+    25              1                      15495                     driver_vif.tx_data     = stim_seq_item.tx_data;
+    26              1                      15495                     driver_vif.tx_valid    = stim_seq_item.tx_valid;
+    27              1                      15495                     driver_vif.array_for_MOSI = stim_seq_item.array_for_MOSI;
+    28              1                      15495                     @(negedge driver_vif.clk);
+    29                                               
+    30              1                      15495                     seq_item_port.item_done();
+    31              1                    ***0***                     `uvm_info("run_phase", stim_seq_item.convert2string_stimulus(), UVM_HIGH)
+
+
+=================================================================================
+=== Instance: /SPI_slave_agent_pkg
+=== Design Unit: work.SPI_slave_agent_pkg
+=================================================================================
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                         4         1         3    25.00%
+
+================================Branch Details================================
+
+Branch Coverage for instance /SPI_slave_agent_pkg
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File SPI_slave_agent.sv
+------------------------------------IF Branch------------------------------------
+    25                                         1     Count coming in to IF
+    25              1                    ***0***                 if (!uvm_config_db#(SPI_slave_cfg)::get(this, "", "CFG", SPI_slave_config)) begin
+                                               1     All False Count
+Branch totals: 1 hit of 2 branches = 50.00%
+
+------------------------------------IF Branch------------------------------------
+    26                                   ***0***     Count coming in to IF
+    26              1                    ***0***                     `uvm_fatal("NOVIF", "Cannot get cfg from uvm_config_db")
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.00%
+
+
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                      16        13         3    81.25%
+
+================================Statement Details================================
+
+Statement Coverage for instance /SPI_slave_agent_pkg --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File SPI_slave_agent.sv
+    1                                                package SPI_slave_agent_pkg;
+    2                                                    import uvm_pkg::*;
+    3                                                    `include "uvm_macros.svh"
+    4                                                    import SPI_slave_driver_pkg::*;
+    5                                                    import SPI_slave_monitor_pkg::*;
+    6                                                    import SPI_slave_sequencer_pkg::*;
+    7                                                    import SPI_slave_config_pkg::*;
+    8                                                    import SPI_slave_seq_item_pkg::*;
+    9                                                
+    10                                                   class SPI_slave_agent extends uvm_agent;
+    11              1                    ***0***             `uvm_component_utils(SPI_slave_agent)
+    11              2                    ***0***     
+    11              3                          2     
+    12                                                       SPI_slave_driver driver;
+    13                                                       SPI_slave_monitor monitor;
+    14                                                       SPI_slave_sequencer sequencer;
+    15                                                       SPI_slave_cfg SPI_slave_config;
+    16                                                       uvm_analysis_port #(SPI_slave_seq_item) agent_ap;
+    17                                               
+    18                                                       function new(string name = "SPI_slave_agent", uvm_component parent = null);
+    19              1                          1                 super.new(name, parent);
+    20                                                       endfunction : new
+    21                                               
+    22                                                       function void build_phase(uvm_phase phase);
+    23              1                          1                 super.build_phase(phase);
+    24                                               
+    25                                                           if (!uvm_config_db#(SPI_slave_cfg)::get(this, "", "CFG", SPI_slave_config)) begin
+    26              1                    ***0***                     `uvm_fatal("NOVIF", "Cannot get cfg from uvm_config_db")
+    27                                                           end
+    28                                               
+    29              1                          1                 driver = SPI_slave_driver::type_id::create("driver", this);
+    30              1                          1                 monitor = SPI_slave_monitor::type_id::create("monitor", this);
+    31              1                          1                 sequencer = SPI_slave_sequencer::type_id::create("sequencer", this);
+    32              1                          1                 agent_ap = new("agent_ap", this);
+    33                                                       endfunction : build_phase
+    34                                               
+    35                                                       function void connect_phase(uvm_phase phase);
+    36              1                          1                 super.connect_phase(phase);
+    37              1                          1                 driver.seq_item_port.connect(sequencer.seq_item_export);
+    38              1                          1                 monitor.monitor_ap.connect(agent_ap);
+    39              1                          1                 driver.driver_vif = SPI_slave_config.SPI_vif;
+    40              1                          1                 monitor.monitor_vif = SPI_slave_config.SPI_vif;
+    41              1                          1                 sequencer.sequencer_vif = SPI_slave_config.SPI_vif;
+
+
+=================================================================================
+=== Instance: /SPI_slave_env_pkg
+=== Design Unit: work.SPI_slave_env_pkg
+=================================================================================
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                      11         9         2    81.81%
+
+================================Statement Details================================
+
+Statement Coverage for instance /SPI_slave_env_pkg --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File SPI_slave_env.sv
+    1                                                package SPI_slave_env_pkg;
+    2                                                    import uvm_pkg::*;
+    3                                                    `include "uvm_macros.svh"
+    4                                                    import SPI_slave_agent_pkg::*;
+    5                                                    import SPI_slave_scoreboard_pkg::*;
+    6                                                    import SPI_slave_coverage_pkg::*;
+    7                                                
+    8                                                    class SPI_slave_env extends uvm_env;
+    9               1                    ***0***             `uvm_component_utils(SPI_slave_env)
+    9               2                    ***0***     
+    9               3                          2     
+    10                                               
+    11                                                       SPI_slave_agent agent;
+    12                                                       SPI_slave_scoreboard scoreboard;
+    13                                                       SPI_slave_coverage coverage;
+    14                                               
+    15                                                       function new(string name = "SPI_slave_env", uvm_component parent = null);
+    16              1                          1                 super.new(name, parent);
+    17                                                       endfunction : new
+    18                                               
+    19                                                       virtual function void build_phase(uvm_phase phase);
+    20              1                          1                 super.build_phase(phase);
+    21                                               
+    22              1                          1                 agent = SPI_slave_agent::type_id::create("agent", this);
+    23              1                          1                 scoreboard = SPI_slave_scoreboard::type_id::create("scoreboard", this);
+    24              1                          1                 coverage = SPI_slave_coverage::type_id::create("coverage", this);
+    25                                                       endfunction : build_phase
+    26                                               
+    27                                                       virtual function void connect_phase(uvm_phase phase);
+    28              1                          1                 super.connect_phase(phase);
+    29              1                          1                 agent.agent_ap.connect(scoreboard.sb_export);
+    30              1                          1                 agent.agent_ap.connect(coverage.cov_export);
+
+
+=================================================================================
+=== Instance: /SPI_slave_test_pkg
+=== Design Unit: work.SPI_slave_test_pkg
+=================================================================================
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                        12         5         7    41.66%
+
+================================Branch Details================================
+
+Branch Coverage for instance /SPI_slave_test_pkg
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File SPI_slave_test.sv
+------------------------------------IF Branch------------------------------------
+    28                                         1     Count coming in to IF
+    28              1                    ***0***                 if(!uvm_config_db#(virtual SPI_slave_if)::get(this, "", "vif", SPI_slave_config.SPI_vif))
+                                               1     All False Count
+Branch totals: 1 hit of 2 branches = 50.00%
+
+------------------------------------IF Branch------------------------------------
+    29                                   ***0***     Count coming in to IF
+    29              1                    ***0***                     `uvm_fatal("NOVIF", "Virtual interface must be set for:")
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.00%
+
+------------------------------------IF Branch------------------------------------
+    40                                         1     Count coming in to IF
+    40              1                          1                 `uvm_info("run_phase", "Starting reset sequence", UVM_LOW)
+                                         ***0***     All False Count
+Branch totals: 1 hit of 2 branches = 50.00%
+
+------------------------------------IF Branch------------------------------------
+    42                                         1     Count coming in to IF
+    42              1                          1                 `uvm_info("run_phase", "Completed reset sequence", UVM_LOW)
+                                         ***0***     All False Count
+Branch totals: 1 hit of 2 branches = 50.00%
+
+------------------------------------IF Branch------------------------------------
+    45                                         1     Count coming in to IF
+    45              1                          1                 `uvm_info("run_phase", "Starting main sequence", UVM_LOW)
+                                         ***0***     All False Count
+Branch totals: 1 hit of 2 branches = 50.00%
+
+------------------------------------IF Branch------------------------------------
+    47                                         1     Count coming in to IF
+    47              1                          1                 `uvm_info("run_phase", "Completed main sequence", UVM_LOW)
+                                         ***0***     All False Count
+Branch totals: 1 hit of 2 branches = 50.00%
+
+
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                      20        17         3    85.00%
+
+================================Statement Details================================
+
+Statement Coverage for instance /SPI_slave_test_pkg --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File SPI_slave_test.sv
+    1                                                package SPI_slave_test_pkg;
+    2                                                    import uvm_pkg::*;
+    3                                                    `include "uvm_macros.svh"
+    4                                                    import SPI_slave_env_pkg::*;
+    5                                                    import SPI_slave_config_pkg::*;
+    6                                                    import SPI_slave_main_seq_pkg::*;
+    7                                                    import SPI_slave_reset_seq_pkg::*;
+    8                                                
+    9                                                    class SPI_slave_test extends uvm_test;
+    10              1                    ***0***             `uvm_component_utils(SPI_slave_test)
+    10              2                    ***0***     
+    10              3                          4     
+    11                                               
+    12                                                       SPI_slave_env env;
+    13                                                       SPI_slave_reset_seq reset_sequence;
+    14                                                       SPI_slave_main_seq main_sequence;
+    15                                                       SPI_slave_cfg SPI_slave_config;
+    16                                                       
+    17                                                       function new(string name = "SPI_slave_test", uvm_component parent = null);
+    18              1                          1                 super.new(name, parent);
+    19                                                       endfunction : new
+    20                                               
+    21                                                       function void build_phase(uvm_phase phase);
+    22              1                          1                 super.build_phase(phase);
+    23              1                          1                 env = SPI_slave_env::type_id::create("env", this);
+    24              1                          1                 reset_sequence = SPI_slave_reset_seq::type_id::create("reset_sequence");
+    25              1                          1                 main_sequence = SPI_slave_main_seq::type_id::create("main_sequence");
+    26              1                          1                 SPI_slave_config = SPI_slave_cfg::type_id::create("SPI_slave_config");
+    27                                               
+    28                                                           if(!uvm_config_db#(virtual SPI_slave_if)::get(this, "", "vif", SPI_slave_config.SPI_vif))
+    29              1                    ***0***                     `uvm_fatal("NOVIF", "Virtual interface must be set for:")
+    30                                                               
+    31              1                          1                 uvm_config_db#(SPI_slave_cfg)::set(this, "*", "CFG", SPI_slave_config);
+    32                                                           
+    33                                                       endfunction : build_phase
+    34                                               
+    35                                                       task run_phase(uvm_phase phase);
+    36              1                          1                 super.run_phase(phase);
+    37              1                          1                 phase.raise_objection(this);
+    38                                               
+    39                                                           // Start with reset sequence
+    40              1                          1                 `uvm_info("run_phase", "Starting reset sequence", UVM_LOW)
+    41              1                          1                 reset_sequence.start(env.agent.sequencer);
+    42              1                          1                 `uvm_info("run_phase", "Completed reset sequence", UVM_LOW)
+    43                                               
+    44                                                           // Then run main sequence
+    45              1                          1                 `uvm_info("run_phase", "Starting main sequence", UVM_LOW)
+    46              1                          1                 main_sequence.start(env.agent.sequencer);
+    47              1                          1                 `uvm_info("run_phase", "Completed main sequence", UVM_LOW)
+    48                                               
+    49              1                          1                 phase.drop_objection(this);
+
+
+COVERGROUP COVERAGE:
+----------------------------------------------------------------------------------------------------------
+Covergroup                                             Metric       Goal       Bins    Status               
+                                                                                                         
+----------------------------------------------------------------------------------------------------------
+ TYPE /SPI_slave_coverage_pkg/SPI_slave_coverage/cg_SPI_slave 
+                                                      100.00%        100          -    Covered              
+    covered/total bins:                                    28         28          -                      
+    missing/total bins:                                     0         28          -                      
+    % Hit:                                            100.00%        100          -                      
+    Coverpoint cp_rxdata                              100.00%        100          -    Covered              
+        covered/total bins:                                17         17          -                      
+        missing/total bins:                                 0         17          -                      
+        % Hit:                                        100.00%        100          -                      
+    Coverpoint cp_SS_n                                100.00%        100          -    Covered              
+        covered/total bins:                                 3          3          -                      
+        missing/total bins:                                 0          3          -                      
+        % Hit:                                        100.00%        100          -                      
+    Coverpoint cp_MOSI                                100.00%        100          -    Covered              
+        covered/total bins:                                 4          4          -                      
+        missing/total bins:                                 0          4          -                      
+        % Hit:                                        100.00%        100          -                      
+    Cross cross_MOSI_SS_n                             100.00%        100          -    Covered              
+        covered/total bins:                                 4          4          -                      
+        missing/total bins:                                 0          4          -                      
+        % Hit:                                        100.00%        100          -                      
+ Covergroup instance \/SPI_slave_coverage_pkg::SPI_slave_coverage::cg_SPI_slave  
+                                                      100.00%        100          -    Covered              
+    covered/total bins:                                    28         28          -                      
+    missing/total bins:                                     0         28          -                      
+    % Hit:                                            100.00%        100          -                      
+    Coverpoint cp_rxdata                              100.00%        100          -    Covered              
+        covered/total bins:                                17         17          -                      
+        missing/total bins:                                 0         17          -                      
+        % Hit:                                        100.00%        100          -                      
+        ignore_bin rx_data_bins_ignored[0=>3]               0                     -    ZERO                 
+        ignore_bin rx_data_bins_ignored[2=>1]               0                     -    ZERO                 
+        ignore_bin rx_data_bins_ignored[1=>2]               0                     -    ZERO                 
+        bin all_values[0]                                4674          1          -    Covered              
+        bin all_values[1]                                2968          1          -    Covered              
+        bin all_values[2]                                3848          1          -    Covered              
+        bin all_values[3]                                4005          1          -    Covered              
+        bin all_transitions[0=>0]                        4229          1          -    Covered              
+        bin all_transitions[0=>1]                         167          1          -    Covered              
+        bin all_transitions[0=>2]                         278          1          -    Covered              
+        bin all_transitions[1=>0]                         166          1          -    Covered              
+        bin all_transitions[1=>1]                        2708          1          -    Covered              
+        bin all_transitions[1=>3]                          94          1          -    Covered              
+        bin all_transitions[2=>0]                         178          1          -    Covered              
+        bin all_transitions[2=>2]                        3490          1          -    Covered              
+        bin all_transitions[2=>3]                         180          1          -    Covered              
+        bin all_transitions[3=>0]                         100          1          -    Covered              
+        bin all_transitions[3=>1]                          93          1          -    Covered              
+        bin all_transitions[3=>2]                          80          1          -    Covered              
+        bin all_transitions[3=>3]                        3731          1          -    Covered              
+    Coverpoint cp_SS_n                                100.00%        100          -    Covered              
+        covered/total bins:                                 3          3          -                      
+        missing/total bins:                                 0          3          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin SS_n_OTHER                                    700          1          -    Covered              
+        bin SS_n_READ_DATA                                125          1          -    Covered              
+        bin SS_n_one2zero                                1139          1          -    Covered              
+    Coverpoint cp_MOSI                                100.00%        100          -    Covered              
+        covered/total bins:                                 4          4          -                      
+        missing/total bins:                                 0          4          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin write_address                                2358          1          -    Covered              
+        bin write_data                                   1908          1          -    Covered              
+        bin read_address                                 1978          1          -    Covered              
+        bin read_data                                    2488          1          -    Covered              
+    Cross cross_MOSI_SS_n                             100.00%        100          -    Covered              
+        covered/total bins:                                 4          4          -                      
+        missing/total bins:                                 0          4          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin Read_data_SS_n_one2zero                   201          1          -    Covered              
+            bin Write_data_SS_n_one2zero                  211          1          -    Covered              
+            bin Read_address_SS_n_one2zero                211          1          -    Covered              
+            bin Write_address_SS_n_one2zero               262          1          -    Covered              
+
+TOTAL COVERGROUP COVERAGE: 100.00%  COVERGROUP TYPES: 1
+
+DIRECTIVE COVERAGE:
+--------------------------------------------------------------------------------------------
+Name                                     Design Design   Lang File(Line)      Hits Status    
+                                         Unit   UnitType                                     
+--------------------------------------------------------------------------------------------
+/top/DUT/cover__p_READ_DATA_to_IDLE      SLAVE  Verilog  SVA  SPI_slave.sv(177)
+                                                                               119 Covered   
+/top/DUT/cover__p_READ_ADD_to_IDLE       SLAVE  Verilog  SVA  SPI_slave.sv(176)
+                                                                               258 Covered   
+/top/DUT/cover__p_WRITE_to_IDLE          SLAVE  Verilog  SVA  SPI_slave.sv(175)
+                                                                               388 Covered   
+/top/DUT/cover__p_CHK_CMD_to_WRITE       SLAVE  Verilog  SVA  SPI_slave.sv(174)
+                                                                               514 Covered   
+/top/DUT/cover__p_CHK_CMD_to_READ_DATA   SLAVE  Verilog  SVA  SPI_slave.sv(173)
+                                                                               197 Covered   
+/top/DUT/cover__p_CHK_CMD_to_READ_ADD    SLAVE  Verilog  SVA  SPI_slave.sv(172)
+                                                                               349 Covered   
+/top/DUT/cover__p_IDLE_to_CHK_CMD        SLAVE  Verilog  SVA  SPI_slave.sv(171)
+                                                                              1093 Covered   
+/top/DUT/sva/cover__SS_n_eventually_after_10_cycles 
+                                         SPI_slave_sva Verilog  SVA  SPI_slave_sva.sv(39)
+                                                                               560 Covered   
+/top/DUT/sva/cover__rx_valid_after_10_cycles 
+                                         SPI_slave_sva Verilog  SVA  SPI_slave_sva.sv(38)
+                                                                               804 Covered   
+/top/DUT/sva/cover__reset_check          SPI_slave_sva Verilog  SVA  SPI_slave_sva.sv(37)
+                                                                               374 Covered   
+
+TOTAL DIRECTIVE COVERAGE: 100.00%  COVERS: 10
+
+ASSERTION RESULTS:
+--------------------------------------------------------------------
+Name                 File(Line)                   Failure      Pass 
+                                                  Count        Count
+--------------------------------------------------------------------
+/top/DUT/assert__p_READ_DATA_to_IDLE
+                     SPI_slave.sv(168)                  0          1
+/top/DUT/assert__p_READ_ADD_to_IDLE
+                     SPI_slave.sv(167)                  0          1
+/top/DUT/assert__p_WRITE_to_IDLE
+                     SPI_slave.sv(166)                  0          1
+/top/DUT/assert__p_CHK_CMD_to_WRITE
+                     SPI_slave.sv(165)                  0          1
+/top/DUT/assert__p_CHK_CMD_to_READ_DATA
+                     SPI_slave.sv(164)                  0          1
+/top/DUT/assert__p_CHK_CMD_to_READ_ADD
+                     SPI_slave.sv(163)                  0          1
+/top/DUT/assert__p_IDLE_to_CHK_CMD
+                     SPI_slave.sv(162)                  0          1
+/top/DUT/sva/assert__SS_n_eventually_after_10_cycles
+                     SPI_slave_sva.sv(34)               0          1
+/top/DUT/sva/assert__rx_valid_after_10_cycles
+                     SPI_slave_sva.sv(33)               0          1
+/top/DUT/sva/assert__reset_check
+                     SPI_slave_sva.sv(32)               0          1
+/SPI_slave_main_seq_pkg/SPI_slave_main_seq/body/#anonblk#223898391#22#4#/#ublk#223898391#27/immed__29
+                     SPI_slave_main_seq.sv(29)          0          1
+/SPI_slave_main_seq_pkg/SPI_slave_main_seq/body/#anonblk#223898391#22#4#/#ublk#223898391#33/immed__35
+                     SPI_slave_main_seq.sv(35)          0          1
+/SPI_slave_main_seq_pkg/SPI_slave_main_seq/body/#anonblk#223898391#22#4#/#ublk#223898391#39/immed__41
+                     SPI_slave_main_seq.sv(41)          0          1
+
+Total Coverage By Instance (filtered view): 87.61%
+

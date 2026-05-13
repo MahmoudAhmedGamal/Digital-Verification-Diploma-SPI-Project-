@@ -1,0 +1,2099 @@
+Coverage Report by instance with details
+
+=================================================================================
+=== Instance: /RAM_top/ram_if
+=== Design Unit: work.RAM_interface
+=================================================================================
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                         62        62         0   100.00%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /RAM_top/ram_if --
+
+                                              Node      1H->0L      0L->1H  "Coverage"
+                                              ---------------------------------------
+                                               clk           1           1      100.00 
+                                          din[9-0]           1           1      100.00 
+                                         dout[7-0]           1           1      100.00 
+                                      dout_rf[7-0]           1           1      100.00 
+                                             rst_n           1           1      100.00 
+                                          rx_valid           1           1      100.00 
+                                          tx_valid           1           1      100.00 
+                                       tx_valid_rf           1           1      100.00 
+
+Total Node Count     =         31 
+Toggled Node Count   =         31 
+Untoggled Node Count =          0 
+
+Toggle Coverage      =     100.00% (62 of 62 bins)
+
+=================================================================================
+=== Instance: /RAM_top/dut/inst
+=== Design Unit: work.RAM_sva
+=================================================================================
+
+Assertion Coverage:
+    Assertions                       5         5         0   100.00%
+--------------------------------------------------------------------
+Name                 File(Line)                   Failure      Pass 
+                                                  Count        Count
+--------------------------------------------------------------------
+/RAM_top/dut/inst/a_reset
+                     RAM_sva.sv(39)                     0          1
+/RAM_top/dut/inst/a_address_or_data_input
+                     RAM_sva.sv(40)                     0          1
+/RAM_top/dut/inst/a_read_data_input
+                     RAM_sva.sv(41)                     0          1
+/RAM_top/dut/inst/a_write_addr_followed_by_write_data
+                     RAM_sva.sv(42)                     0          1
+/RAM_top/dut/inst/a_read_addr_followed_by_read_data
+                     RAM_sva.sv(43)                     0          1
+
+Directive Coverage:
+    Directives                       5         5         0   100.00%
+
+DIRECTIVE COVERAGE:
+--------------------------------------------------------------------------------------------
+Name                                     Design Design   Lang File(Line)      Hits Status    
+                                         Unit   UnitType                                     
+--------------------------------------------------------------------------------------------
+/RAM_top/dut/inst/cover__read_addr_followed_by_read_data 
+                                         RAM_sva Verilog  SVA  RAM_sva.sv(50)   668 Covered   
+/RAM_top/dut/inst/cover__write_addr_followed_by_write_data 
+                                         RAM_sva Verilog  SVA  RAM_sva.sv(49)   989 Covered   
+/RAM_top/dut/inst/cover__read_data_input RAM_sva Verilog  SVA  RAM_sva.sv(48)   266 Covered   
+/RAM_top/dut/inst/cover__address_or_data_input 
+                                         RAM_sva Verilog  SVA  RAM_sva.sv(47)  2184 Covered   
+/RAM_top/dut/inst/cover__reset           RAM_sva Verilog  SVA  RAM_sva.sv(46)    50 Covered   
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                         44        44         0   100.00%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /RAM_top/dut/inst --
+
+                                              Node      1H->0L      0L->1H  "Coverage"
+                                              ---------------------------------------
+                                               clk           1           1      100.00 
+                                          din[0-9]           1           1      100.00 
+                                         dout[0-7]           1           1      100.00 
+                                             rst_n           1           1      100.00 
+                                          rx_valid           1           1      100.00 
+                                          tx_valid           1           1      100.00 
+
+Total Node Count     =         22 
+Toggled Node Count   =         22 
+Untoggled Node Count =          0 
+
+Toggle Coverage      =     100.00% (44 of 44 bins)
+
+=================================================================================
+=== Instance: /RAM_top/dut
+=== Design Unit: work.RAM
+=================================================================================
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                         8         8         0   100.00%
+
+================================Branch Details================================
+
+Branch Coverage for instance /RAM_top/dut
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File RAM.v
+------------------------------------IF Branch------------------------------------
+    14                                      3001     Count coming in to IF
+    14              1                         50         if (~rst_n) begin
+    20              1                       2951         else begin  
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    21                                      2951     Count coming in to IF
+    21              1                       2901             if (rx_valid) begin
+                                              50     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------CASE Branch------------------------------------
+    22                                      2901     Count coming in to CASE
+    23              1                       1029                     2'b00 : Wr_Addr <= din[7:0];
+    24              1                        513                     2'b01 : MEM[Wr_Addr] <= din[7:0];
+    25              1                        681                     2'b10 : Rd_Addr <= din[7:0];
+    26              1                        678                     2'b11 : dout <= MEM[Rd_Addr];// should be in the read address not write address
+Branch totals: 4 hits of 4 branches = 100.00%
+
+
+Expression Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Expressions                      3         2         1    66.66%
+
+================================Expression Details================================
+
+Expression Coverage for instance /RAM_top/dut --
+
+  File RAM.v
+----------------Focused Expression View-----------------
+Line       29 Item    1  ((din[9] && din[8]) && rx_valid)
+Expression totals: 2 of 3 input terms covered = 66.66%
+
+  Input Term   Covered  Reason for no coverage   Hint
+ -----------  --------  -----------------------  --------------
+      din[9]         Y
+      din[8]         Y
+    rx_valid         N  '_0' not hit             Hit '_0'
+
+     Rows:       Hits  FEC Target            Non-masking condition(s)      
+ ---------  ---------  --------------------  -------------------------     
+  Row   1:          1  din[9]_0              -                             
+  Row   2:          1  din[9]_1              (rx_valid && din[8])          
+  Row   3:          1  din[8]_0              din[9]                        
+  Row   4:          1  din[8]_1              (rx_valid && din[9])          
+  Row   5:    ***0***  rx_valid_0            (din[9] && din[8])            
+  Row   6:          1  rx_valid_1            (din[9] && din[8])            
+
+
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                      10        10         0   100.00%
+
+================================Statement Details================================
+
+Statement Coverage for instance /RAM_top/dut --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File RAM.v
+    1                                                module RAM (din,clk,rst_n,rx_valid,dout,tx_valid);
+    2                                                
+    3                                                input      [9:0] din;
+    4                                                input            clk, rst_n, rx_valid;
+    5                                                
+    6                                                output reg [7:0] dout;
+    7                                                output reg       tx_valid;
+    8                                                
+    9                                                reg [7:0] MEM [255:0];
+    10                                               
+    11                                               reg [7:0] Rd_Addr, Wr_Addr;
+    12                                               
+    13              1                       3001     always @(posedge clk) begin
+    14                                                   if (~rst_n) begin
+    15              1                         50             dout <= 0;
+    16              1                         50             tx_valid <= 0;
+    17              1                         50             Rd_Addr <= 0;
+    18              1                         50             Wr_Addr <= 0;
+    19                                                   end
+    20                                                   else begin  
+    21                                                       if (rx_valid) begin
+    22                                                           case (din[9:8])
+    23              1                       1029                     2'b00 : Wr_Addr <= din[7:0];
+    24              1                        513                     2'b01 : MEM[Wr_Addr] <= din[7:0];
+    25              1                        681                     2'b10 : Rd_Addr <= din[7:0];
+    26              1                        678                     2'b11 : dout <= MEM[Rd_Addr];// should be in the read address not write address
+    27                                                               default : dout <= 0;
+    28                                                           endcase
+    29              1                       2901                 tx_valid <= (din[9] && din[8] && rx_valid)? 1'b1 : 1'b0;// only when reading
+
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                         76        76         0   100.00%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /RAM_top/dut --
+
+                                              Node      1H->0L      0L->1H  "Coverage"
+                                              ---------------------------------------
+                                      Rd_Addr[7-0]           1           1      100.00 
+                                      Wr_Addr[7-0]           1           1      100.00 
+                                               clk           1           1      100.00 
+                                          din[0-9]           1           1      100.00 
+                                         dout[7-0]           1           1      100.00 
+                                             rst_n           1           1      100.00 
+                                          rx_valid           1           1      100.00 
+                                          tx_valid           1           1      100.00 
+
+Total Node Count     =         38 
+Toggled Node Count   =         38 
+Untoggled Node Count =          0 
+
+Toggle Coverage      =     100.00% (76 of 76 bins)
+
+=================================================================================
+=== Instance: /RAM_top/golden_model
+=== Design Unit: work.RAM_golden_model
+=================================================================================
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                         9         8         1    88.88%
+
+================================Branch Details================================
+
+Branch Coverage for instance /RAM_top/golden_model
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File RAM_golden.v
+------------------------------------IF Branch------------------------------------
+    14                                      3001     Count coming in to IF
+    14              1                         50             if(!rst_n) begin
+    20              1                       2951             else begin
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    21                                      2951     Count coming in to IF
+    21              1                       2901                 if(rx_valid) begin
+                                              50     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------CASE Branch------------------------------------
+    22                                      2901     Count coming in to CASE
+    23              1                       1029                         2'b00: begin // write address
+    27              1                        513                         2'b01: begin // write data
+    31              1                        681                         2'b10: begin // read address
+    35              1                        678                         2'b11: begin // read data
+                                         ***0***     All False Count
+Branch totals: 4 hits of 5 branches = 80.00%
+
+
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                      13        13         0   100.00%
+
+================================Statement Details================================
+
+Statement Coverage for instance /RAM_top/golden_model --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File RAM_golden.v
+    1                                                module RAM_golden_model(
+    2                                                    input clk,
+    3                                                    input rst_n,
+    4                                                    input [9:0] din,
+    5                                                    input rx_valid,
+    6                                                    output reg [7:0] dout,
+    7                                                    output reg tx_valid
+    8                                                );
+    9                                                    parameter ADDR_WIDTH = 8;
+    10                                                   parameter DATA_WIDTH = 256;
+    11                                                   reg [7:0] mem [0:DATA_WIDTH-1];
+    12                                                   reg [ADDR_WIDTH-1:0] Wr_Addr, Rd_Addr;
+    13              1                       3001         always @(posedge clk) begin
+    14                                                       if(!rst_n) begin
+    15              1                         50                 Rd_Addr <= 0;
+    16              1                         50                 Wr_Addr <= 0;
+    17              1                         50                 dout     <= 0;
+    18              1                         50                 tx_valid <= 0;
+    19                                                       end
+    20                                                       else begin
+    21                                                           if(rx_valid) begin
+    22                                                               case(din[9:8])
+    23                                                                   2'b00: begin // write address
+    24              1                       1029                             Wr_Addr <= din[ADDR_WIDTH-1:0];
+    25              1                       1029                             tx_valid <= 0;
+    26                                                                   end
+    27                                                                   2'b01: begin // write data
+    28              1                        513                             mem[Wr_Addr] <= din;
+    29              1                        513                             tx_valid <= 0;
+    30                                                                   end
+    31                                                                   2'b10: begin // read address
+    32              1                        681                             Rd_Addr <= din[ADDR_WIDTH-1:0];
+    33              1                        681                             tx_valid <= 0;
+    34                                                                   end
+    35                                                                   2'b11: begin // read data
+    36              1                        678                             dout <= mem[Rd_Addr];
+    37              1                        678                             tx_valid <= 1;
+
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                         76        76         0   100.00%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /RAM_top/golden_model --
+
+                                              Node      1H->0L      0L->1H  "Coverage"
+                                              ---------------------------------------
+                                      Rd_Addr[7-0]           1           1      100.00 
+                                      Wr_Addr[7-0]           1           1      100.00 
+                                               clk           1           1      100.00 
+                                          din[0-9]           1           1      100.00 
+                                         dout[7-0]           1           1      100.00 
+                                             rst_n           1           1      100.00 
+                                          rx_valid           1           1      100.00 
+                                          tx_valid           1           1      100.00 
+
+Total Node Count     =         38 
+Toggled Node Count   =         38 
+Untoggled Node Count =          0 
+
+Toggle Coverage      =     100.00% (76 of 76 bins)
+
+=================================================================================
+=== Instance: /RAM_top
+=== Design Unit: work.RAM_top
+=================================================================================
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                       5         5         0   100.00%
+
+================================Statement Details================================
+
+Statement Coverage for instance /RAM_top --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File RAM_top.sv
+    4                                                module RAM_top ();
+    5                                                
+    6                                                    bit clk;
+    7                                                    initial begin
+    8               1                          1             forever #1 clk = ~clk;
+    8               2                       6003     
+    8               3                       6002     
+    9                                                    end    
+    10                                               
+    11                                                   RAM_interface ram_if(clk);
+    12                                                   RAM dut (
+    13                                                       .clk(ram_if.clk),
+    14                                                       .rst_n(ram_if.rst_n),
+    15                                                       .din(ram_if.din),
+    16                                                       .rx_valid(ram_if.rx_valid),
+    17                                                       .dout(ram_if.dout),
+    18                                                       .tx_valid(ram_if.tx_valid)
+    19                                                   );
+    20                                                   RAM_golden_model golden_model (
+    21                                                       .clk(ram_if.clk),
+    22                                                       .rst_n(ram_if.rst_n),
+    23                                                       .din(ram_if.din),
+    24                                                       .rx_valid(ram_if.rx_valid),
+    25                                                       .dout(ram_if.dout_rf),
+    26                                                       .tx_valid(ram_if.tx_valid_rf)
+    27                                                   );
+    28                                                   bind RAM RAM_sva inst(
+    29                                                       .clk(ram_if.clk),
+    30                                                       .rst_n(ram_if.rst_n),
+    31                                                       .din(ram_if.din),
+    32                                                       .rx_valid(ram_if.rx_valid),
+    33                                                       .dout(ram_if.dout),
+    34                                                       .tx_valid(ram_if.tx_valid)
+    35                                                   );
+    36                                               
+    37                                                   initial begin
+    38              1                          1             uvm_config_db#(virtual RAM_interface)::set(null, "uvm_test_top", "RAM_IF", ram_if);
+    39              1                          1             run_test("RAM_test");
+
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                          2         2         0   100.00%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /RAM_top --
+
+                                              Node      1H->0L      0L->1H  "Coverage"
+                                              ---------------------------------------
+                                               clk           1           1      100.00 
+
+Total Node Count     =          1 
+Toggled Node Count   =          1 
+Untoggled Node Count =          0 
+
+Toggle Coverage      =     100.00% (2 of 2 bins)
+
+=================================================================================
+=== Instance: /RAM_sequence_item_pkg
+=== Design Unit: work.RAM_sequence_item_pkg
+=================================================================================
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                        10         2         8    20.00%
+
+================================Branch Details================================
+
+Branch Coverage for instance /RAM_sequence_item_pkg
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File RAM_sequence_item.sv
+------------------------------------IF Branch------------------------------------
+    11                                   ***0***     Count coming in to IF
+    11              1                    ***0***             `uvm_object_utils(RAM_sequence_item)
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.00%
+
+------------------------------------IF Branch------------------------------------
+    11                                      3001     Count coming in to IF
+    11              2                    ***0***             `uvm_object_utils(RAM_sequence_item)
+                                            3001     All False Count
+Branch totals: 1 hit of 2 branches = 50.00%
+
+------------------------------------IF Branch------------------------------------
+    11                                   ***0***     Count coming in to IF
+    11              3                    ***0***             `uvm_object_utils(RAM_sequence_item)
+    11              4                    ***0***             `uvm_object_utils(RAM_sequence_item)
+Branch totals: 0 hits of 2 branches = 0.00%
+
+------------------------------------IF Branch------------------------------------
+    11                                      3001     Count coming in to IF
+    11              5                    ***0***             `uvm_object_utils(RAM_sequence_item)
+                                            3001     All False Count
+Branch totals: 1 hit of 2 branches = 50.00%
+
+------------------------------------IF Branch------------------------------------
+    11                                   ***0***     Count coming in to IF
+    11              6                    ***0***             `uvm_object_utils(RAM_sequence_item)
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.00%
+
+
+Condition Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Conditions                       2         0         2     0.00%
+
+================================Condition Details================================
+
+Condition Coverage for instance /RAM_sequence_item_pkg --
+
+  File RAM_sequence_item.sv
+----------------Focused Condition View-------------------
+Line       11 Item    1  (name != 0)
+Condition totals: 0 of 1 input term covered = 0.00%
+
+   Input Term   Covered  Reason for no coverage   Hint
+  -----------  --------  -----------------------  --------------
+  (name != 0)         N  No hits                  Hit '_0' and '_1'
+
+     Rows:       Hits  FEC Target            Non-masking condition(s)      
+ ---------  ---------  --------------------  -------------------------     
+  Row   1:    ***0***  (name != 0)_0         -                             
+  Row   2:    ***0***  (name != 0)_1         -                             
+
+----------------Focused Condition View-------------------
+Line       11 Item    2  (tmp_data__ != null)
+Condition totals: 0 of 1 input term covered = 0.00%
+
+            Input Term   Covered  Reason for no coverage   Hint
+           -----------  --------  -----------------------  --------------
+  (tmp_data__ != null)         N  '_1' not hit             Hit '_1'
+
+     Rows:       Hits  FEC Target              Non-masking condition(s)      
+ ---------  ---------  --------------------    -------------------------     
+  Row   1:          1  (tmp_data__ != null)_0  -                             
+  Row   2:    ***0***  (tmp_data__ != null)_1  -                             
+
+
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                      14         5         9    35.71%
+
+================================Statement Details================================
+
+Statement Coverage for instance /RAM_sequence_item_pkg --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File RAM_sequence_item.sv
+    1                                                package RAM_sequence_item_pkg;
+    2                                                    import uvm_pkg::*;
+    3                                                    `include "uvm_macros.svh"
+    4                                                    parameter WRITE_ADDR = 2'b00;
+    5                                                    parameter WRITE_DATA = 2'b01;
+    6                                                    parameter READ_ADDR = 2'b10;
+    7                                                    parameter READ_DATA = 2'b11;
+    8                                                            bit [1:0] post_din; // to hold the value of din after randomization
+    9                                                
+    10                                                   class RAM_sequence_item extends uvm_sequence_item;
+    11              1                    ***0***             `uvm_object_utils(RAM_sequence_item)
+    11              2                    ***0***     
+    11              3                    ***0***     
+    11              4                    ***0***     
+    11              5                    ***0***     
+    11              6                       3001     
+    11              7                    ***0***     
+    11              8                    ***0***     
+    11              9                       3001     
+    11             10                    ***0***     
+    12                                                       rand bit rst_n;
+    13                                                       rand logic [9:0] din;
+    14                                                       rand logic rx_valid;
+    15                                                       logic [7:0] dout,dout_rf;
+    16                                                       logic tx_valid, tx_valid_rf;
+    17                                                       function new(string name = "RAM_sequence_item");
+    18              1                       9005                 super.new(name);
+    19                                                       endfunction
+    20                                                       //constraints
+    21                                                       constraint reset_c    {rst_n    dist {0:=2, 1:=98};}
+    22                                                       constraint rx_valid_c {rx_valid dist {0:=2, 1:=98};}
+    23                                                       constraint write_only_c {
+    24                                                           if(post_din == WRITE_ADDR) {
+    25                                                                din[9:8] inside {WRITE_ADDR, WRITE_DATA};
+    26                                                           }
+    27                                                           else {
+    28                                                                   din[9:8] inside {WRITE_ADDR};
+    29                                                           }
+    30                                                       }
+    31                                                       constraint read_only_c {
+    32                                                           if(post_din == READ_ADDR) {
+    33                                                                din[9:8] inside {READ_DATA};
+    34                                                           }
+    35                                                           else if(post_din == READ_DATA) {
+    36                                                                din[9:8] inside {READ_ADDR};
+    37                                                           }
+    38                                                           else {
+    39                                                               din[9:8] inside {READ_ADDR};
+    40                                                           }
+    41                                                       }
+    42                                                       constraint randomized_read_write_c {
+    43                                                           if(post_din == WRITE_ADDR) {
+    44                                                                din[9:8] inside {WRITE_ADDR, WRITE_DATA};
+    45                                                           }
+    46                                                           else if(post_din == WRITE_DATA) {
+    47                                                                din[9:8] dist {WRITE_ADDR:=40, READ_ADDR:=60};
+    48                                                           }
+    49                                                           else if(post_din == READ_ADDR) {
+    50                                                                   din[9:8] inside {READ_DATA};
+    51                                                               }
+    52                                                           else if(post_din == READ_DATA) {
+    53                                                               din[9:8] dist {READ_ADDR:=40, WRITE_ADDR:=60};
+    54                                                           }
+    55                                                           else {
+    56                                                               din[9:8] inside {WRITE_ADDR};
+    57                                                           }
+    58                                                       }
+    59                                                       function void post_randomize();
+    60              1                       3000                 post_din = din[9:8]; // store the value of din after randomization
+    61                                                           //$display("Post Randomize: din = %0h, post_din = %0b", din, post_din);
+    62                                                       endfunction
+    63                                               
+    64                                                       function string convert2string();
+    65              1                       3001                 return $sformatf("rst_n=%0b, din=%0h, rx_valid=%0b, dout=%0h, tx_valid=%0b, dout_rf=%0h, tx_valid_rf=%0b", rst_n, din, rx_valid, dout, tx_valid, dout_rf, tx_valid_rf);
+    66                                                       endfunction
+    67                                                       function string convert2string_full();
+    68              1                    ***0***                 return $sformatf("%s rst_n=%0b, din=%0h, rx_valid=%0b, dout=%0h, tx_valid=%0b, dout_rf=%0h, tx_valid_rf=%0b", super.convert2string(), rst_n, din, rx_valid, dout, tx_valid, dout_rf, tx_valid_rf);
+
+
+=================================================================================
+=== Instance: /RAM_write_read_sequence_pkg
+=== Design Unit: work.RAM_write_read_sequence_pkg
+=================================================================================
+
+Assertion Coverage:
+    Assertions                       1         1         0   100.00%
+--------------------------------------------------------------------
+Name                 File(Line)                   Failure      Pass 
+                                                  Count        Count
+--------------------------------------------------------------------
+/RAM_write_read_sequence_pkg/RAM_write_read_sequence/body/#ublk#134331895#13/immed__19
+                     RAM_swrite_read_sequence.sv(19)
+                                                        0          1
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                        10         2         8    20.00%
+
+================================Branch Details================================
+
+Branch Coverage for instance /RAM_write_read_sequence_pkg
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File RAM_swrite_read_sequence.sv
+------------------------------------IF Branch------------------------------------
+    6                                    ***0***     Count coming in to IF
+    6               1                    ***0***             `uvm_object_utils(RAM_write_read_sequence)
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.00%
+
+------------------------------------IF Branch------------------------------------
+    6                                          1     Count coming in to IF
+    6               2                    ***0***             `uvm_object_utils(RAM_write_read_sequence)
+                                               1     All False Count
+Branch totals: 1 hit of 2 branches = 50.00%
+
+------------------------------------IF Branch------------------------------------
+    6                                    ***0***     Count coming in to IF
+    6               3                    ***0***             `uvm_object_utils(RAM_write_read_sequence)
+    6               4                    ***0***             `uvm_object_utils(RAM_write_read_sequence)
+Branch totals: 0 hits of 2 branches = 0.00%
+
+------------------------------------IF Branch------------------------------------
+    6                                          1     Count coming in to IF
+    6               5                    ***0***             `uvm_object_utils(RAM_write_read_sequence)
+                                               1     All False Count
+Branch totals: 1 hit of 2 branches = 50.00%
+
+------------------------------------IF Branch------------------------------------
+    6                                    ***0***     Count coming in to IF
+    6               6                    ***0***             `uvm_object_utils(RAM_write_read_sequence)
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.00%
+
+
+Condition Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Conditions                       2         0         2     0.00%
+
+================================Condition Details================================
+
+Condition Coverage for instance /RAM_write_read_sequence_pkg --
+
+  File RAM_swrite_read_sequence.sv
+----------------Focused Condition View-------------------
+Line       6 Item    1  (name != 0)
+Condition totals: 0 of 1 input term covered = 0.00%
+
+   Input Term   Covered  Reason for no coverage   Hint
+  -----------  --------  -----------------------  --------------
+  (name != 0)         N  No hits                  Hit '_0' and '_1'
+
+     Rows:       Hits  FEC Target            Non-masking condition(s)      
+ ---------  ---------  --------------------  -------------------------     
+  Row   1:    ***0***  (name != 0)_0         -                             
+  Row   2:    ***0***  (name != 0)_1         -                             
+
+----------------Focused Condition View-------------------
+Line       6 Item    2  (tmp_data__ != null)
+Condition totals: 0 of 1 input term covered = 0.00%
+
+            Input Term   Covered  Reason for no coverage   Hint
+           -----------  --------  -----------------------  --------------
+  (tmp_data__ != null)         N  '_1' not hit             Hit '_1'
+
+     Rows:       Hits  FEC Target              Non-masking condition(s)      
+ ---------  ---------  --------------------    -------------------------     
+  Row   1:          1  (tmp_data__ != null)_0  -                             
+  Row   2:    ***0***  (tmp_data__ != null)_1  -                             
+
+
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                      18        10         8    55.55%
+
+================================Statement Details================================
+
+Statement Coverage for instance /RAM_write_read_sequence_pkg --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File RAM_swrite_read_sequence.sv
+    1                                                package RAM_write_read_sequence_pkg;
+    2                                                    import uvm_pkg::*;
+    3                                                    `include "uvm_macros.svh"
+    4                                                    import RAM_sequence_item_pkg::*;
+    5                                                    class RAM_write_read_sequence extends uvm_sequence #(RAM_sequence_item);
+    6               1                    ***0***             `uvm_object_utils(RAM_write_read_sequence)
+    6               2                    ***0***     
+    6               3                    ***0***     
+    6               4                    ***0***     
+    6               5                    ***0***     
+    6               6                          1     
+    6               7                    ***0***     
+    6               8                    ***0***     
+    6               9                          1     
+    6              10                    ***0***     
+    7                                                        RAM_sequence_item RAM_write_read_item;
+    8                                                        function new(string name = "RAM_write_read_sequence");
+    9               1                          1                 super.new(name);
+    10                                                       endfunction
+    11                                               
+    12                                                       task body;
+    13              1                       1000                 repeat (1000)begin 
+    14              1                       1000                     RAM_write_read_item = RAM_sequence_item::type_id::create("RAM_write_read_item");
+    15              1                       1000                     start_item(RAM_write_read_item);
+    16              1                       1000                     RAM_write_read_item.write_only_c.constraint_mode(0);
+    17              1                       1000                     RAM_write_read_item.read_only_c.constraint_mode(0);
+    18              1                       1000                     RAM_write_read_item.randomized_read_write_c.constraint_mode(1);
+    19                                                               assert(RAM_write_read_item.randomize());
+    20              1                       1000                     finish_item(RAM_write_read_item);
+
+
+=================================================================================
+=== Instance: /RAM_read_only_sequence_pkg
+=== Design Unit: work.RAM_read_only_sequence_pkg
+=================================================================================
+
+Assertion Coverage:
+    Assertions                       1         1         0   100.00%
+--------------------------------------------------------------------
+Name                 File(Line)                   Failure      Pass 
+                                                  Count        Count
+--------------------------------------------------------------------
+/RAM_read_only_sequence_pkg/RAM_read_only_sequence/body/#ublk#41103719#13/immed__20
+                     RAM_sread_only_sequence.sv(20)
+                                                        0          1
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                        10         2         8    20.00%
+
+================================Branch Details================================
+
+Branch Coverage for instance /RAM_read_only_sequence_pkg
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File RAM_sread_only_sequence.sv
+------------------------------------IF Branch------------------------------------
+    6                                    ***0***     Count coming in to IF
+    6               1                    ***0***             `uvm_object_utils(RAM_read_only_sequence)
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.00%
+
+------------------------------------IF Branch------------------------------------
+    6                                          1     Count coming in to IF
+    6               2                    ***0***             `uvm_object_utils(RAM_read_only_sequence)
+                                               1     All False Count
+Branch totals: 1 hit of 2 branches = 50.00%
+
+------------------------------------IF Branch------------------------------------
+    6                                    ***0***     Count coming in to IF
+    6               3                    ***0***             `uvm_object_utils(RAM_read_only_sequence)
+    6               4                    ***0***             `uvm_object_utils(RAM_read_only_sequence)
+Branch totals: 0 hits of 2 branches = 0.00%
+
+------------------------------------IF Branch------------------------------------
+    6                                          1     Count coming in to IF
+    6               5                    ***0***             `uvm_object_utils(RAM_read_only_sequence)
+                                               1     All False Count
+Branch totals: 1 hit of 2 branches = 50.00%
+
+------------------------------------IF Branch------------------------------------
+    6                                    ***0***     Count coming in to IF
+    6               6                    ***0***             `uvm_object_utils(RAM_read_only_sequence)
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.00%
+
+
+Condition Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Conditions                       2         0         2     0.00%
+
+================================Condition Details================================
+
+Condition Coverage for instance /RAM_read_only_sequence_pkg --
+
+  File RAM_sread_only_sequence.sv
+----------------Focused Condition View-------------------
+Line       6 Item    1  (name != 0)
+Condition totals: 0 of 1 input term covered = 0.00%
+
+   Input Term   Covered  Reason for no coverage   Hint
+  -----------  --------  -----------------------  --------------
+  (name != 0)         N  No hits                  Hit '_0' and '_1'
+
+     Rows:       Hits  FEC Target            Non-masking condition(s)      
+ ---------  ---------  --------------------  -------------------------     
+  Row   1:    ***0***  (name != 0)_0         -                             
+  Row   2:    ***0***  (name != 0)_1         -                             
+
+----------------Focused Condition View-------------------
+Line       6 Item    2  (tmp_data__ != null)
+Condition totals: 0 of 1 input term covered = 0.00%
+
+            Input Term   Covered  Reason for no coverage   Hint
+           -----------  --------  -----------------------  --------------
+  (tmp_data__ != null)         N  '_1' not hit             Hit '_1'
+
+     Rows:       Hits  FEC Target              Non-masking condition(s)      
+ ---------  ---------  --------------------    -------------------------     
+  Row   1:          1  (tmp_data__ != null)_0  -                             
+  Row   2:    ***0***  (tmp_data__ != null)_1  -                             
+
+
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                      18        10         8    55.55%
+
+================================Statement Details================================
+
+Statement Coverage for instance /RAM_read_only_sequence_pkg --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File RAM_sread_only_sequence.sv
+    1                                                package RAM_read_only_sequence_pkg;
+    2                                                    import uvm_pkg::*;
+    3                                                    `include "uvm_macros.svh"
+    4                                                    import RAM_sequence_item_pkg::*;
+    5                                                    class RAM_read_only_sequence extends uvm_sequence #(RAM_sequence_item);
+    6               1                    ***0***             `uvm_object_utils(RAM_read_only_sequence)
+    6               2                    ***0***     
+    6               3                    ***0***     
+    6               4                    ***0***     
+    6               5                    ***0***     
+    6               6                          1     
+    6               7                    ***0***     
+    6               8                    ***0***     
+    6               9                          1     
+    6              10                    ***0***     
+    7                                                        RAM_sequence_item RAM_read_item;
+    8                                                        function new(string name = "RAM_read_only_sequence");
+    9               1                          1                 super.new(name);
+    10                                                       endfunction
+    11                                               
+    12                                                       task body;
+    13              1                       1000                 repeat (1000)begin 
+    14              1                       1000                     RAM_read_item = RAM_sequence_item::type_id::create("RAM_read_item");
+    15              1                       1000                     start_item(RAM_read_item);
+    16                                               
+    17              1                       1000                     RAM_read_item.write_only_c.constraint_mode(0);
+    18              1                       1000                     RAM_read_item.read_only_c.constraint_mode(1);
+    19              1                       1000                     RAM_read_item.randomized_read_write_c.constraint_mode(0);
+    20                                                               assert(RAM_read_item.randomize());
+    21              1                       1000                     finish_item(RAM_read_item);
+
+
+=================================================================================
+=== Instance: /RAM_write_only_sequence_pkg
+=== Design Unit: work.RAM_write_only_sequence_pkg
+=================================================================================
+
+Assertion Coverage:
+    Assertions                       1         1         0   100.00%
+--------------------------------------------------------------------
+Name                 File(Line)                   Failure      Pass 
+                                                  Count        Count
+--------------------------------------------------------------------
+/RAM_write_only_sequence_pkg/RAM_write_only_sequence/body/#ublk#139155847#13/immed__19
+                     RAM_swrite_only_sequence.sv(19)
+                                                        0          1
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                        10         2         8    20.00%
+
+================================Branch Details================================
+
+Branch Coverage for instance /RAM_write_only_sequence_pkg
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File RAM_swrite_only_sequence.sv
+------------------------------------IF Branch------------------------------------
+    6                                    ***0***     Count coming in to IF
+    6               1                    ***0***             `uvm_object_utils(RAM_write_only_sequence)
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.00%
+
+------------------------------------IF Branch------------------------------------
+    6                                          1     Count coming in to IF
+    6               2                    ***0***             `uvm_object_utils(RAM_write_only_sequence)
+                                               1     All False Count
+Branch totals: 1 hit of 2 branches = 50.00%
+
+------------------------------------IF Branch------------------------------------
+    6                                    ***0***     Count coming in to IF
+    6               3                    ***0***             `uvm_object_utils(RAM_write_only_sequence)
+    6               4                    ***0***             `uvm_object_utils(RAM_write_only_sequence)
+Branch totals: 0 hits of 2 branches = 0.00%
+
+------------------------------------IF Branch------------------------------------
+    6                                          1     Count coming in to IF
+    6               5                    ***0***             `uvm_object_utils(RAM_write_only_sequence)
+                                               1     All False Count
+Branch totals: 1 hit of 2 branches = 50.00%
+
+------------------------------------IF Branch------------------------------------
+    6                                    ***0***     Count coming in to IF
+    6               6                    ***0***             `uvm_object_utils(RAM_write_only_sequence)
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.00%
+
+
+Condition Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Conditions                       2         0         2     0.00%
+
+================================Condition Details================================
+
+Condition Coverage for instance /RAM_write_only_sequence_pkg --
+
+  File RAM_swrite_only_sequence.sv
+----------------Focused Condition View-------------------
+Line       6 Item    1  (name != 0)
+Condition totals: 0 of 1 input term covered = 0.00%
+
+   Input Term   Covered  Reason for no coverage   Hint
+  -----------  --------  -----------------------  --------------
+  (name != 0)         N  No hits                  Hit '_0' and '_1'
+
+     Rows:       Hits  FEC Target            Non-masking condition(s)      
+ ---------  ---------  --------------------  -------------------------     
+  Row   1:    ***0***  (name != 0)_0         -                             
+  Row   2:    ***0***  (name != 0)_1         -                             
+
+----------------Focused Condition View-------------------
+Line       6 Item    2  (tmp_data__ != null)
+Condition totals: 0 of 1 input term covered = 0.00%
+
+            Input Term   Covered  Reason for no coverage   Hint
+           -----------  --------  -----------------------  --------------
+  (tmp_data__ != null)         N  '_1' not hit             Hit '_1'
+
+     Rows:       Hits  FEC Target              Non-masking condition(s)      
+ ---------  ---------  --------------------    -------------------------     
+  Row   1:          1  (tmp_data__ != null)_0  -                             
+  Row   2:    ***0***  (tmp_data__ != null)_1  -                             
+
+
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                      18        10         8    55.55%
+
+================================Statement Details================================
+
+Statement Coverage for instance /RAM_write_only_sequence_pkg --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File RAM_swrite_only_sequence.sv
+    1                                                package RAM_write_only_sequence_pkg;
+    2                                                    import uvm_pkg::*;
+    3                                                    `include "uvm_macros.svh"
+    4                                                    import RAM_sequence_item_pkg::*;
+    5                                                    class RAM_write_only_sequence extends uvm_sequence #(RAM_sequence_item);
+    6               1                    ***0***             `uvm_object_utils(RAM_write_only_sequence)
+    6               2                    ***0***     
+    6               3                    ***0***     
+    6               4                    ***0***     
+    6               5                    ***0***     
+    6               6                          1     
+    6               7                    ***0***     
+    6               8                    ***0***     
+    6               9                          1     
+    6              10                    ***0***     
+    7                                                        RAM_sequence_item RAM_write_item;
+    8                                                        function new(string name = "RAM_write_only_sequence");
+    9               1                          1                 super.new(name);
+    10                                                       endfunction
+    11                                               
+    12                                                       task body;
+    13              1                       1000                 repeat (1000)begin  
+    14              1                       1000                     RAM_write_item = RAM_sequence_item::type_id::create("RAM_write_item");
+    15              1                       1000                     start_item(RAM_write_item);
+    16              1                       1000                     RAM_write_item.write_only_c.constraint_mode(1);
+    17              1                       1000                     RAM_write_item.read_only_c.constraint_mode(0);
+    18              1                       1000                     RAM_write_item.randomized_read_write_c.constraint_mode(0);
+    19                                                               assert(RAM_write_item.randomize());
+    20              1                       1000                     finish_item(RAM_write_item);
+
+
+=================================================================================
+=== Instance: /RAM_reset_sequence_pkg
+=== Design Unit: work.RAM_reset_sequence_pkg
+=================================================================================
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                        10         2         8    20.00%
+
+================================Branch Details================================
+
+Branch Coverage for instance /RAM_reset_sequence_pkg
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File RAM_sreset_sequence.sv
+------------------------------------IF Branch------------------------------------
+    6                                    ***0***     Count coming in to IF
+    6               1                    ***0***             `uvm_object_utils(RAM_reset_sequence)
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.00%
+
+------------------------------------IF Branch------------------------------------
+    6                                          1     Count coming in to IF
+    6               2                    ***0***             `uvm_object_utils(RAM_reset_sequence)
+                                               1     All False Count
+Branch totals: 1 hit of 2 branches = 50.00%
+
+------------------------------------IF Branch------------------------------------
+    6                                    ***0***     Count coming in to IF
+    6               3                    ***0***             `uvm_object_utils(RAM_reset_sequence)
+    6               4                    ***0***             `uvm_object_utils(RAM_reset_sequence)
+Branch totals: 0 hits of 2 branches = 0.00%
+
+------------------------------------IF Branch------------------------------------
+    6                                          1     Count coming in to IF
+    6               5                    ***0***             `uvm_object_utils(RAM_reset_sequence)
+                                               1     All False Count
+Branch totals: 1 hit of 2 branches = 50.00%
+
+------------------------------------IF Branch------------------------------------
+    6                                    ***0***     Count coming in to IF
+    6               6                    ***0***             `uvm_object_utils(RAM_reset_sequence)
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.00%
+
+
+Condition Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Conditions                       2         0         2     0.00%
+
+================================Condition Details================================
+
+Condition Coverage for instance /RAM_reset_sequence_pkg --
+
+  File RAM_sreset_sequence.sv
+----------------Focused Condition View-------------------
+Line       6 Item    1  (name != 0)
+Condition totals: 0 of 1 input term covered = 0.00%
+
+   Input Term   Covered  Reason for no coverage   Hint
+  -----------  --------  -----------------------  --------------
+  (name != 0)         N  No hits                  Hit '_0' and '_1'
+
+     Rows:       Hits  FEC Target            Non-masking condition(s)      
+ ---------  ---------  --------------------  -------------------------     
+  Row   1:    ***0***  (name != 0)_0         -                             
+  Row   2:    ***0***  (name != 0)_1         -                             
+
+----------------Focused Condition View-------------------
+Line       6 Item    2  (tmp_data__ != null)
+Condition totals: 0 of 1 input term covered = 0.00%
+
+            Input Term   Covered  Reason for no coverage   Hint
+           -----------  --------  -----------------------  --------------
+  (tmp_data__ != null)         N  '_1' not hit             Hit '_1'
+
+     Rows:       Hits  FEC Target              Non-masking condition(s)      
+ ---------  ---------  --------------------    -------------------------     
+  Row   1:          1  (tmp_data__ != null)_0  -                             
+  Row   2:    ***0***  (tmp_data__ != null)_1  -                             
+
+
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                      17         9         8    52.94%
+
+================================Statement Details================================
+
+Statement Coverage for instance /RAM_reset_sequence_pkg --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File RAM_sreset_sequence.sv
+    1                                                package RAM_reset_sequence_pkg;
+    2                                                    import uvm_pkg::*;
+    3                                                    `include "uvm_macros.svh"
+    4                                                    import RAM_sequence_item_pkg::*;
+    5                                                    class RAM_reset_sequence extends uvm_sequence #(RAM_sequence_item);
+    6               1                    ***0***             `uvm_object_utils(RAM_reset_sequence)
+    6               2                    ***0***     
+    6               3                    ***0***     
+    6               4                    ***0***     
+    6               5                    ***0***     
+    6               6                          1     
+    6               7                    ***0***     
+    6               8                    ***0***     
+    6               9                          1     
+    6              10                    ***0***     
+    7                                                        RAM_sequence_item RAM_reset_item;
+    8                                                        function new(string name = "RAM_reset_sequence");
+    9               1                          1                 super.new(name);
+    10                                                       endfunction
+    11                                               
+    12                                                       task body;
+    13              1                          1                 RAM_reset_item = RAM_sequence_item::type_id::create("RAM_reset_item");
+    14              1                          1                 start_item(RAM_reset_item);
+    15              1                          1                 RAM_reset_item.rst_n = 0;
+    16              1                          1                 RAM_reset_item.din = '0;
+    17              1                          1                 RAM_reset_item.rx_valid = 0;
+    18              1                          1                 finish_item(RAM_reset_item);
+
+
+=================================================================================
+=== Instance: /RAM_coverage_collector_pkg
+=== Design Unit: work.RAM_coverage_collector_pkg
+=================================================================================
+
+Covergroup Coverage:
+    Covergroups                      1        na        na   100.00%
+        Coverpoints/Crosses          5        na        na        na
+            Covergroup Bins         13        13         0   100.00%
+----------------------------------------------------------------------------------------------------------
+Covergroup                                             Metric       Goal       Bins    Status               
+                                                                                                         
+----------------------------------------------------------------------------------------------------------
+ TYPE /RAM_coverage_collector_pkg/RAM_coverage_collector/ram_coverage_cg 
+                                                      100.00%        100          -    Covered              
+    covered/total bins:                                    13         13          -                      
+    missing/total bins:                                     0         13          -                      
+    % Hit:                                            100.00%        100          -                      
+    Coverpoint din_cp                                 100.00%        100          -    Covered              
+        covered/total bins:                                 7          7          -                      
+        missing/total bins:                                 0          7          -                      
+        % Hit:                                        100.00%        100          -                      
+    Coverpoint rx_valid_cp                            100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+    Coverpoint tx_valid_cp                            100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+    Cross din_cp_rx_valid_cp                          100.00%        100          -    Covered              
+        covered/total bins:                                 1          1          -                      
+        missing/total bins:                                 0          1          -                      
+        % Hit:                                        100.00%        100          -                      
+    Cross din_cp_tx_valid_cp                          100.00%        100          -    Covered              
+        covered/total bins:                                 1          1          -                      
+        missing/total bins:                                 0          1          -                      
+        % Hit:                                        100.00%        100          -                      
+ Covergroup instance \/RAM_coverage_collector_pkg::RAM_coverage_collector::ram_coverage_cg  
+                                                      100.00%        100          -    Covered              
+    covered/total bins:                                    13         13          -                      
+    missing/total bins:                                     0         13          -                      
+    % Hit:                                            100.00%        100          -                      
+    Coverpoint din_cp                                 100.00%        100          -    Covered              
+        covered/total bins:                                 7          7          -                      
+        missing/total bins:                                 0          7          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin din_bins[0]                                  1065          1          -    Covered              
+        bin din_bins[1]                                   534          1          -    Covered              
+        bin din_bins[2]                                   701          1          -    Covered              
+        bin din_bins[3]                                   701          1          -    Covered              
+        bin write_transaction                             407          1          -    Covered              
+        bin read_transaction                              573          1          -    Covered              
+        bin write_read_transaction[0=>1=>2=>3]            127          1          -    Covered              
+    Coverpoint rx_valid_cp                            100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin rx_valid_bins_0                                52          1          -    Covered              
+        bin rx_valid_bins_1                              2949          1          -    Covered              
+    Coverpoint tx_valid_cp                            100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin tx_valid_bins_0                              2316          1          -    Covered              
+        bin tx_valid_bins_1                               685          1          -    Covered              
+    Cross din_cp_rx_valid_cp                          100.00%        100          -    Covered              
+        covered/total bins:                                 1          1          -                      
+        missing/total bins:                                 0          1          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin din_rx_valid_bins                        2949          1          -    Covered              
+    Cross din_cp_tx_valid_cp                          100.00%        100          -    Covered              
+        covered/total bins:                                 1          1          -                      
+        missing/total bins:                                 0          1          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin din_tx_valid_bins                         678          1          -    Covered              
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                      14        12         2    85.71%
+
+================================Statement Details================================
+
+Statement Coverage for instance /RAM_coverage_collector_pkg --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File RAM_coverage_collector.sv
+    1                                                package RAM_coverage_collector_pkg;
+    2                                                    import uvm_pkg::*;
+    3                                                    `include "uvm_macros.svh"
+    4                                                    import RAM_sequence_item_pkg::*;
+    5                                                    parameter WRITE_ADDR = 2'b00;
+    6                                                    parameter WRITE_DATA = 2'b01;
+    7                                                    parameter READ_ADDR = 2'b10;
+    8                                                    parameter READ_DATA = 2'b11;
+    9                                                
+    10                                                   class RAM_coverage_collector extends uvm_component;
+    11              1                    ***0***             `uvm_component_utils(RAM_coverage_collector)
+    11              2                    ***0***     
+    11              3                          2     
+    12                                                       uvm_analysis_export #(RAM_sequence_item) ram_coverage_ap_export;
+    13                                                       uvm_tlm_analysis_fifo #(RAM_sequence_item) ram_coverage_fifo;
+    14                                                       RAM_sequence_item ram_coverage_item;
+    15                                               
+    16                                                       covergroup ram_coverage_cg;
+    17                                                           din_cp:coverpoint ram_coverage_item.din[9:8] {
+    18                                                               bins din_bins[] = {WRITE_ADDR, WRITE_DATA, READ_ADDR, READ_DATA};
+    19                                                               bins write_transaction = (WRITE_DATA => WRITE_ADDR);
+    20                                                               bins read_transaction  = (READ_DATA  => READ_ADDR);
+    21                                                               bins write_read_transaction[] = (WRITE_ADDR => WRITE_DATA => READ_ADDR => READ_DATA);
+    22                                                           }
+    23                                                           rx_valid_cp:coverpoint ram_coverage_item.rx_valid {
+    24                                                               bins rx_valid_bins_0 = {0};
+    25                                                               bins rx_valid_bins_1 = {1};
+    26                                                           }
+    27                                                           tx_valid_cp:coverpoint ram_coverage_item.tx_valid {
+    28                                                               bins tx_valid_bins_0 = {0};
+    29                                                               bins tx_valid_bins_1 = {1};
+    30                                                           }
+    31                                                           din_cp_rx_valid_cp:cross din_cp, rx_valid_cp {
+    32                                                               bins din_rx_valid_bins = binsof(din_cp.din_bins) && binsof(rx_valid_cp.rx_valid_bins_1);
+    33                                                               option.cross_auto_bin_max = 0; // prevent auto bins
+    34                                                           }
+    35                                                           din_cp_tx_valid_cp:cross din_cp, tx_valid_cp {
+    36                                                               bins din_tx_valid_bins = binsof(din_cp.din_bins) intersect{READ_DATA} && binsof(tx_valid_cp.tx_valid_bins_1);
+    37                                                               option.cross_auto_bin_max = 0; // prevent auto bins
+    38                                                           }
+    39                                                       endgroup: ram_coverage_cg
+    40                                                       function new(string name = "RAM_coverage_collector", uvm_component parent = null);
+    41              1                          1                 super.new(name, parent);
+    42              1                          1                 ram_coverage_cg = new();
+    43                                                       endfunction
+    44                                                       function void build_phase(uvm_phase phase);
+    45              1                          1                 super.build_phase(phase);
+    46              1                          1                 ram_coverage_ap_export = new("ram_coverage_ap_export", this);
+    47              1                          1                 ram_coverage_fifo = new("ram_coverage_fifo", this);
+    48                                                       endfunction
+    49                                                       function void connect_phase(uvm_phase phase);
+    50              1                          1                 super.connect_phase(phase);
+    51              1                          1                 ram_coverage_ap_export.connect(ram_coverage_fifo.analysis_export);
+    52                                                       endfunction
+    53                                                       task run_phase(uvm_phase phase);
+    54              1                          1                 super.run_phase(phase);
+    55              1                          1                 forever begin
+    56              1                       3002                     ram_coverage_fifo.get(ram_coverage_item);
+    57              1                       3001                     ram_coverage_cg.sample();
+
+
+=================================================================================
+=== Instance: /RAM_scoreboard_pkg
+=== Design Unit: work.RAM_scoreboard_pkg
+=================================================================================
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                        10         4         6    40.00%
+
+================================Branch Details================================
+
+Branch Coverage for instance /RAM_scoreboard_pkg
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File RAM_scoreboard.sv
+------------------------------------IF Branch------------------------------------
+    30                                      3001     Count coming in to IF
+    30              1                    ***0***                     if(ram_scoreboard_item.dout !== ram_scoreboard_item.dout_rf ||ram_scoreboard_item.tx_valid !== ram_scoreboard_item.tx_valid_rf) begin
+    34              1                       3001                     end else begin
+Branch totals: 1 hit of 2 branches = 50.00%
+
+------------------------------------IF Branch------------------------------------
+    31                                   ***0***     Count coming in to IF
+    31              1                    ***0***                         `uvm_error("Scoreboard", $sformatf("Data Mismatch: Expected Data = 0x%0h, Received Data = 0x%0h, Expected Valid = %0b, Received Valid = %0b",
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.00%
+
+------------------------------------IF Branch------------------------------------
+    35                                      3001     Count coming in to IF
+    35              1                       3001                         `uvm_info("Scoreboard", $sformatf("Data Match: Data = 0x%0h, Valid = %0b", ram_scoreboard_item.dout, ram_scoreboard_item.tx_valid), UVM_LOW)
+                                         ***0***     All False Count
+Branch totals: 1 hit of 2 branches = 50.00%
+
+------------------------------------IF Branch------------------------------------
+    42                                         1     Count coming in to IF
+    42              1                          1                 `uvm_info("Scoreboard", $sformatf("Total Correct Transactions: %0d", correct_count), UVM_LOW)
+                                         ***0***     All False Count
+Branch totals: 1 hit of 2 branches = 50.00%
+
+------------------------------------IF Branch------------------------------------
+    43                                         1     Count coming in to IF
+    43              1                          1                 `uvm_info("Scoreboard", $sformatf("Total Error   Transactions: %0d", error_count  ), UVM_LOW)
+                                         ***0***     All False Count
+Branch totals: 1 hit of 2 branches = 50.00%
+
+
+Condition Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Conditions                       2         0         2     0.00%
+
+================================Condition Details================================
+
+Condition Coverage for instance /RAM_scoreboard_pkg --
+
+  File RAM_scoreboard.sv
+----------------Focused Condition View-------------------
+Line       30 Item    1  ((this.ram_scoreboard_item.dout !== this.ram_scoreboard_item.dout_rf) || (this.ram_scoreboard_item.tx_valid !== this.ram_scoreboard_item.tx_valid_rf))
+Condition totals: 0 of 2 input terms covered = 0.00%
+
+                                                                    Input Term   Covered  Reason for no coverage   Hint
+                                                                   -----------  --------  -----------------------  --------------
+          (this.ram_scoreboard_item.dout !== this.ram_scoreboard_item.dout_rf)         N  '_1' not hit             Hit '_1'
+  (this.ram_scoreboard_item.tx_valid !== this.ram_scoreboard_item.tx_valid_rf)         N  '_1' not hit             Hit '_1'
+
+     Rows:       Hits  FEC Target                                                                      Non-masking condition(s)      
+ ---------  ---------  --------------------                                                            -------------------------     
+  Row   1:          1  (this.ram_scoreboard_item.dout !== this.ram_scoreboard_item.dout_rf)_0          ~(this.ram_scoreboard_item.tx_valid !== this.ram_scoreboard_item.tx_valid_rf)
+  Row   2:    ***0***  (this.ram_scoreboard_item.dout !== this.ram_scoreboard_item.dout_rf)_1          -                             
+  Row   3:          1  (this.ram_scoreboard_item.tx_valid !== this.ram_scoreboard_item.tx_valid_rf)_0  ~(this.ram_scoreboard_item.dout !== this.ram_scoreboard_item.dout_rf)
+  Row   4:    ***0***  (this.ram_scoreboard_item.tx_valid !== this.ram_scoreboard_item.tx_valid_rf)_1  ~(this.ram_scoreboard_item.dout !== this.ram_scoreboard_item.dout_rf)
+
+
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                      21        17         4    80.95%
+
+================================Statement Details================================
+
+Statement Coverage for instance /RAM_scoreboard_pkg --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File RAM_scoreboard.sv
+    1                                                package RAM_scoreboard_pkg;
+    2                                                    import uvm_pkg::*;
+    3                                                    `include "uvm_macros.svh"
+    4                                                    import RAM_sequence_item_pkg::*;
+    5                                                    class RAM_scoreboard extends uvm_scoreboard;
+    6               1                    ***0***             `uvm_component_utils(RAM_scoreboard)
+    6               2                    ***0***     
+    6               3                          2     
+    7                                                        uvm_analysis_export #(RAM_sequence_item) ram_scoreboard_ap_export;
+    8                                                        uvm_tlm_analysis_fifo #(RAM_sequence_item) ram_scoreboard_fifo;
+    9                                                        RAM_sequence_item ram_scoreboard_item;
+    10                                               
+    11              1                          1             integer error_count = 0;
+    12              1                          1             integer correct_count = 0;
+    13                                               
+    14                                                       function new(string name = "RAM_scoreboard", uvm_component parent = null);
+    15              1                          1                 super.new(name, parent);    
+    16                                                       endfunction
+    17                                                       function void build_phase(uvm_phase phase);
+    18              1                          1                 super.build_phase(phase);
+    19              1                          1                 ram_scoreboard_ap_export = new("ram_scoreboard_ap_export", this);
+    20              1                          1                 ram_scoreboard_fifo = new("ram_scoreboard_fifo", this);
+    21                                                       endfunction
+    22                                                       function void connect_phase(uvm_phase phase);
+    23              1                          1                 super.connect_phase(phase);
+    24              1                          1                 ram_scoreboard_ap_export.connect(ram_scoreboard_fifo.analysis_export);
+    25                                                       endfunction
+    26                                                       task run_phase(uvm_phase phase);
+    27              1                          1                 super.run_phase(phase);
+    28              1                          1                 forever begin
+    29              1                       3002                     ram_scoreboard_fifo.get(ram_scoreboard_item);
+    30                                                               if(ram_scoreboard_item.dout !== ram_scoreboard_item.dout_rf ||ram_scoreboard_item.tx_valid !== ram_scoreboard_item.tx_valid_rf) begin
+    31              1                    ***0***                         `uvm_error("Scoreboard", $sformatf("Data Mismatch: Expected Data = 0x%0h, Received Data = 0x%0h, Expected Valid = %0b, Received Valid = %0b",
+    32                                                                               ram_scoreboard_item.dout_rf, ram_scoreboard_item.dout, ram_scoreboard_item.tx_valid_rf, ram_scoreboard_item.tx_valid))
+    33              1                    ***0***                         error_count++;
+    34                                                               end else begin
+    35              1                       3001                         `uvm_info("Scoreboard", $sformatf("Data Match: Data = 0x%0h, Valid = %0b", ram_scoreboard_item.dout, ram_scoreboard_item.tx_valid), UVM_LOW)
+    36              1                       3001                         correct_count++;
+    37                                                               end
+    38                                                           end
+    39                                                       endtask
+    40                                                       function void report_phase(uvm_phase phase);
+    41              1                          1                 super.report_phase(phase);
+    42              1                          1                 `uvm_info("Scoreboard", $sformatf("Total Correct Transactions: %0d", correct_count), UVM_LOW)
+    43              1                          1                 `uvm_info("Scoreboard", $sformatf("Total Error   Transactions: %0d", error_count  ), UVM_LOW)
+
+
+=================================================================================
+=== Instance: /RAM_sequencer_pkg
+=== Design Unit: work.RAM_sequencer_pkg
+=================================================================================
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                       4         2         2    50.00%
+
+================================Statement Details================================
+
+Statement Coverage for instance /RAM_sequencer_pkg --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File RAM_sequencer.sv
+    1                                                package RAM_sequencer_pkg;
+    2                                                    import uvm_pkg::*;
+    3                                                    `include "uvm_macros.svh"
+    4                                                    import RAM_sequence_item_pkg::*;
+    5                                                    class RAM_sequencer extends uvm_sequencer #(RAM_sequence_item);
+    6               1                    ***0***             `uvm_component_utils(RAM_sequencer)
+    6               2                    ***0***     
+    6               3                          2     
+    7                                                        function new(string name = "RAM_sequencer", uvm_component parent = null);
+    8               1                          1                 super.new(name, parent);
+
+
+=================================================================================
+=== Instance: /RAM_monitor_pkg
+=== Design Unit: work.RAM_monitor_pkg
+=================================================================================
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                      18        16         2    88.88%
+
+================================Statement Details================================
+
+Statement Coverage for instance /RAM_monitor_pkg --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File RAM_monitor.sv
+    1                                                package RAM_monitor_pkg;
+    2                                                    import uvm_pkg::*;
+    3                                                    `include "uvm_macros.svh"
+    4                                                    import RAM_sequence_item_pkg::*;
+    5                                                    class RAM_monitor extends uvm_monitor;
+    6               1                    ***0***             `uvm_component_utils(RAM_monitor)
+    6               2                    ***0***     
+    6               3                          2     
+    7                                                        virtual RAM_interface ram_if;
+    8                                                        RAM_sequence_item ram_monitor_item;
+    9                                                        uvm_analysis_port #(RAM_sequence_item) ram_monitor_ap;
+    10                                               
+    11                                                       function new(string name = "RAM_monitor", uvm_component parent = null);
+    12              1                          1                 super.new(name, parent);
+    13                                                       endfunction
+    14                                               
+    15                                                       function void build_phase(uvm_phase phase);
+    16              1                          1                 super.build_phase(phase);
+    17              1                          1                 ram_monitor_ap = new("ram_monitor_ap", this);
+    18                                                       endfunction
+    19                                               
+    20                                                       task run_phase(uvm_phase phase);
+    21              1                          1                 super.run_phase(phase);
+    22                                                           
+    23              1                          1                 forever begin
+    24              1                       3002                     ram_monitor_item = RAM_sequence_item::type_id::create("ram_monitor_item");
+    25              1                       3002                     @(negedge ram_if.clk);
+    26                                                               // Capture the RAM interface signals
+    27              1                       3001                     ram_monitor_item.rst_n     = ram_if.rst_n;
+    28              1                       3001                     ram_monitor_item.din       = ram_if.din;
+    29              1                       3001                     ram_monitor_item.rx_valid  = ram_if.rx_valid;
+    30              1                       3001                     ram_monitor_item.tx_valid  = ram_if.tx_valid;
+    31              1                       3001                     ram_monitor_item.dout      = ram_if.dout;
+    32              1                       3001                     ram_monitor_item.dout_rf   = ram_if.dout_rf;
+    33              1                       3001                     ram_monitor_item.tx_valid_rf  = ram_if.tx_valid_rf;
+    34              1                       3001                     ram_monitor_ap.write(ram_monitor_item);
+
+
+=================================================================================
+=== Instance: /RAM_driver_pkg
+=== Design Unit: work.RAM_driver_pkg
+=================================================================================
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                         2         1         1    50.00%
+
+================================Branch Details================================
+
+Branch Coverage for instance /RAM_driver_pkg
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File RAM_driver.sv
+------------------------------------IF Branch------------------------------------
+    30                                      3001     Count coming in to IF
+    30              1                       3001                     `uvm_info("RAM_driver", $sformatf("Driving: %s", RAM_driver_item.convert2string()), UVM_LOW)
+                                         ***0***     All False Count
+Branch totals: 1 hit of 2 branches = 50.00%
+
+
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                      18        16         2    88.88%
+
+================================Statement Details================================
+
+Statement Coverage for instance /RAM_driver_pkg --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File RAM_driver.sv
+    1                                                package RAM_driver_pkg;
+    2                                                    import uvm_pkg::*;
+    3                                                    `include "uvm_macros.svh"
+    4                                                    import RAM_sequence_item_pkg::*;
+    5                                                    class RAM_driver extends uvm_driver #(RAM_sequence_item);
+    6               1                    ***0***             `uvm_component_utils(RAM_driver)
+    6               2                    ***0***     
+    6               3                          2     
+    7                                                        virtual RAM_interface ram_if;
+    8                                                        RAM_sequence_item RAM_driver_item;
+    9                                                        function new(string name = "RAM_driver", uvm_component parent = null);
+    10              1                          1                 super.new(name, parent);
+    11                                                       endfunction
+    12                                               
+    13                                                       task run_phase(uvm_phase phase);
+    14              1                          1                 super.run_phase(phase);
+    15              1                          1                 forever begin
+    16              1                       3002                     RAM_driver_item = RAM_sequence_item::type_id::create("RAM_driver_item");
+    17              1                       3002                     seq_item_port.get_next_item(RAM_driver_item);
+    18                                                               // Drive the RAM interface signals using RAM_driver_item
+    19              1                       3001                     ram_if.rst_n     = RAM_driver_item.rst_n;
+    20              1                       3001                     ram_if.din       = RAM_driver_item.din;
+    21              1                       3001                     ram_if.rx_valid  = RAM_driver_item.rx_valid;
+    22              1                       3001                     @(negedge ram_if.clk);
+    23                                                               // Capture the response signals back into RAM_driver_item
+    24              1                       3001                     RAM_driver_item.dout      = ram_if.dout;
+    25              1                       3001                     RAM_driver_item.dout_rf   = ram_if.dout_rf;
+    26              1                       3001                     RAM_driver_item.tx_valid  = ram_if.tx_valid;
+    27              1                       3001                     RAM_driver_item.tx_valid_rf  = ram_if.tx_valid_rf;
+    28              1                       3001                     seq_item_port.item_done();
+    29                                               
+    30              1                       3001                     `uvm_info("RAM_driver", $sformatf("Driving: %s", RAM_driver_item.convert2string()), UVM_LOW)
+
+
+=================================================================================
+=== Instance: /RAM_config_pkg
+=== Design Unit: work.RAM_config_pkg
+=================================================================================
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                        10         0        10     0.00%
+
+================================Branch Details================================
+
+Branch Coverage for instance /RAM_config_pkg
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File RAM_config.sv
+------------------------------------IF Branch------------------------------------
+    5                                    ***0***     Count coming in to IF
+    5               1                    ***0***             `uvm_object_utils(RAM_config)
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.00%
+
+------------------------------------IF Branch------------------------------------
+    5                                    ***0***     Count coming in to IF
+    5               2                    ***0***             `uvm_object_utils(RAM_config)
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.00%
+
+------------------------------------IF Branch------------------------------------
+    5                                    ***0***     Count coming in to IF
+    5               3                    ***0***             `uvm_object_utils(RAM_config)
+    5               4                    ***0***             `uvm_object_utils(RAM_config)
+Branch totals: 0 hits of 2 branches = 0.00%
+
+------------------------------------IF Branch------------------------------------
+    5                                    ***0***     Count coming in to IF
+    5               5                    ***0***             `uvm_object_utils(RAM_config)
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.00%
+
+------------------------------------IF Branch------------------------------------
+    5                                    ***0***     Count coming in to IF
+    5               6                    ***0***             `uvm_object_utils(RAM_config)
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.00%
+
+
+Condition Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Conditions                       2         0         2     0.00%
+
+================================Condition Details================================
+
+Condition Coverage for instance /RAM_config_pkg --
+
+  File RAM_config.sv
+----------------Focused Condition View-------------------
+Line       5 Item    1  (name != 0)
+Condition totals: 0 of 1 input term covered = 0.00%
+
+   Input Term   Covered  Reason for no coverage   Hint
+  -----------  --------  -----------------------  --------------
+  (name != 0)         N  No hits                  Hit '_0' and '_1'
+
+     Rows:       Hits  FEC Target            Non-masking condition(s)      
+ ---------  ---------  --------------------  -------------------------     
+  Row   1:    ***0***  (name != 0)_0         -                             
+  Row   2:    ***0***  (name != 0)_1         -                             
+
+----------------Focused Condition View-------------------
+Line       5 Item    2  (tmp_data__ != null)
+Condition totals: 0 of 1 input term covered = 0.00%
+
+            Input Term   Covered  Reason for no coverage   Hint
+           -----------  --------  -----------------------  --------------
+  (tmp_data__ != null)         N  No hits                  Hit '_0' and '_1'
+
+     Rows:       Hits  FEC Target              Non-masking condition(s)      
+ ---------  ---------  --------------------    -------------------------     
+  Row   1:    ***0***  (tmp_data__ != null)_0  -                             
+  Row   2:    ***0***  (tmp_data__ != null)_1  -                             
+
+
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                      11         1        10     9.09%
+
+================================Statement Details================================
+
+Statement Coverage for instance /RAM_config_pkg --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File RAM_config.sv
+    1                                                package RAM_config_pkg;
+    2                                                    import uvm_pkg::*;
+    3                                                    `include "uvm_macros.svh"
+    4                                                    class RAM_config extends uvm_object;
+    5               1                    ***0***             `uvm_object_utils(RAM_config)
+    5               2                    ***0***     
+    5               3                    ***0***     
+    5               4                    ***0***     
+    5               5                    ***0***     
+    5               6                    ***0***     
+    5               7                    ***0***     
+    5               8                    ***0***     
+    5               9                    ***0***     
+    5              10                    ***0***     
+    6                                                        virtual RAM_interface ram_if;
+    7                                                        uvm_active_passive_enum is_active;
+    8                                                
+    9                                                        function new(string name = "RAM_config");
+    10              1                          1                 super.new(name);
+
+
+=================================================================================
+=== Instance: /RAM_agent_pkg
+=== Design Unit: work.RAM_agent_pkg
+=================================================================================
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                         8         3         5    37.50%
+
+================================Branch Details================================
+
+Branch Coverage for instance /RAM_agent_pkg
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File RAM_agent.sv
+------------------------------------IF Branch------------------------------------
+    23                                         1     Count coming in to IF
+    23              1                    ***0***                 if(!uvm_config_db #(RAM_config)::get(this, "", "RAM_CFG", ram_config))
+                                               1     All False Count
+Branch totals: 1 hit of 2 branches = 50.00%
+
+------------------------------------IF Branch------------------------------------
+    24                                   ***0***     Count coming in to IF
+    24              1                    ***0***                     `uvm_fatal("build_phase","AGENT - ERROR OCCURED")
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.00%
+
+------------------------------------IF Branch------------------------------------
+    25                                         1     Count coming in to IF
+    25              1                          1                 if(ram_config.is_active == UVM_ACTIVE) begin
+                                         ***0***     All False Count
+Branch totals: 1 hit of 2 branches = 50.00%
+
+------------------------------------IF Branch------------------------------------
+    34                                         1     Count coming in to IF
+    34              1                          1                 if(ram_config.is_active == UVM_ACTIVE) begin
+                                         ***0***     All False Count
+Branch totals: 1 hit of 2 branches = 50.00%
+
+
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                      15        12         3    80.00%
+
+================================Statement Details================================
+
+Statement Coverage for instance /RAM_agent_pkg --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File RAM_agent.sv
+    1                                                package RAM_agent_pkg;
+    2                                                    import uvm_pkg::*;
+    3                                                    `include "uvm_macros.svh"
+    4                                                    import RAM_config_pkg::*;
+    5                                                    import RAM_driver_pkg::*;
+    6                                                    import RAM_monitor_pkg::*;
+    7                                                    import RAM_sequencer_pkg::*;
+    8                                                    import RAM_sequence_item_pkg::*;
+    9                                                    class RAM_agent extends uvm_agent;
+    10              1                    ***0***             `uvm_component_utils(RAM_agent)
+    10              2                    ***0***     
+    10              3                          2     
+    11                                                       RAM_config ram_config;
+    12                                                       RAM_driver ram_driver;
+    13                                                       RAM_monitor ram_monitor;
+    14                                                       RAM_sequencer ram_sequencer;
+    15                                                       uvm_analysis_port #(RAM_sequence_item) ram_agent_ap;
+    16                                               
+    17                                                       function new(string name = "RAM_agent", uvm_component parent = null);
+    18              1                          1                 super.new(name, parent);
+    19                                                       endfunction
+    20                                               
+    21                                                       function void build_phase(uvm_phase phase);
+    22              1                          1                 super.build_phase(phase);
+    23                                                           if(!uvm_config_db #(RAM_config)::get(this, "", "RAM_CFG", ram_config))
+    24              1                    ***0***                     `uvm_fatal("build_phase","AGENT - ERROR OCCURED")
+    25                                                           if(ram_config.is_active == UVM_ACTIVE) begin
+    26              1                          1                     ram_sequencer = RAM_sequencer::type_id::create("ram_sequencer", this);
+    27              1                          1                     ram_driver = RAM_driver::type_id::create("ram_driver", this);
+    28                                                           end
+    29              1                          1                 ram_monitor = RAM_monitor::type_id::create("ram_monitor", this);
+    30              1                          1                 ram_agent_ap = new("ram_agent_ap", this);
+    31                                                       endfunction
+    32                                                       function void connect_phase(uvm_phase phase);
+    33              1                          1                 super.connect_phase(phase);
+    34                                                           if(ram_config.is_active == UVM_ACTIVE) begin
+    35              1                          1                     ram_driver.ram_if = ram_config.ram_if;
+    36              1                          1                     ram_driver.seq_item_port.connect(ram_sequencer.seq_item_export);
+    37                                                           end
+    38              1                          1                 ram_monitor.ram_if = ram_config.ram_if;
+    39              1                          1                 ram_monitor.ram_monitor_ap.connect(ram_agent_ap);
+
+
+=================================================================================
+=== Instance: /RAM_env_pkg
+=== Design Unit: work.RAM_env_pkg
+=================================================================================
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                      11         9         2    81.81%
+
+================================Statement Details================================
+
+Statement Coverage for instance /RAM_env_pkg --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File RAM_env.sv
+    1                                                package RAM_env_pkg;
+    2                                                    import uvm_pkg::*;
+    3                                                    `include "uvm_macros.svh"
+    4                                                    import RAM_agent_pkg::*;
+    5                                                    import RAM_config_pkg::*;
+    6                                                    import RAM_scoreboard_pkg::*;
+    7                                                    import RAM_coverage_collector_pkg::*;
+    8                                                    class RAM_env extends uvm_env;
+    9               1                    ***0***             `uvm_component_utils(RAM_env)
+    9               2                    ***0***     
+    9               3                          2     
+    10                                                       RAM_agent ram_agent;
+    11                                                       RAM_config ram_config;
+    12                                                       RAM_scoreboard ram_scoreboard;
+    13                                                       RAM_coverage_collector ram_coverage_collector;
+    14                                                       function new(string name = "RAM_env", uvm_component parent = null);
+    15              1                          1                 super.new(name, parent);
+    16                                                       endfunction
+    17                                                       function void build_phase(uvm_phase phase);
+    18              1                          1                 super.build_phase(phase);
+    19              1                          1                 ram_agent = RAM_agent::type_id::create("ram_agent", this);
+    20              1                          1                 ram_scoreboard = RAM_scoreboard::type_id::create("ram_scoreboard", this);
+    21              1                          1                 ram_coverage_collector = RAM_coverage_collector::type_id::create("ram_coverage_collector", this);
+    22                                                       endfunction
+    23                                                       function void connect_phase(uvm_phase phase);
+    24              1                          1                 super.connect_phase(phase);
+    25              1                          1                     ram_agent.ram_agent_ap.connect(ram_scoreboard.ram_scoreboard_ap_export);
+    26              1                          1                     ram_agent.ram_agent_ap.connect(ram_coverage_collector.ram_coverage_ap_export);
+
+
+=================================================================================
+=== Instance: /RAM_test_pkg
+=== Design Unit: work.RAM_test_pkg
+=================================================================================
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                        22        10        12    45.45%
+
+================================Branch Details================================
+
+Branch Coverage for instance /RAM_test_pkg
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File RAM_test.sv
+------------------------------------IF Branch------------------------------------
+    34                                         1     Count coming in to IF
+    34              1                    ***0***                 if(!uvm_config_db #(virtual RAM_interface)::get(this,"","RAM_IF",ram_config.ram_if))
+                                               1     All False Count
+Branch totals: 1 hit of 2 branches = 50.00%
+
+------------------------------------IF Branch------------------------------------
+    35                                   ***0***     Count coming in to IF
+    35              1                    ***0***                     `uvm_fatal("build_phase","TEST - ERROR OCCURED")
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.00%
+
+------------------------------------IF Branch------------------------------------
+    44                                         1     Count coming in to IF
+    44              1                          1                 `uvm_info("run_phase", "reset sequence Starting", UVM_LOW)
+                                         ***0***     All False Count
+Branch totals: 1 hit of 2 branches = 50.00%
+
+------------------------------------IF Branch------------------------------------
+    46                                         1     Count coming in to IF
+    46              1                          1                 `uvm_info("run_phase", "reset sequence Completed", UVM_LOW)
+                                         ***0***     All False Count
+Branch totals: 1 hit of 2 branches = 50.00%
+
+------------------------------------IF Branch------------------------------------
+    48                                         1     Count coming in to IF
+    48              1                          1                 `uvm_info("run_phase", "write only sequence Starting", UVM_LOW)
+                                         ***0***     All False Count
+Branch totals: 1 hit of 2 branches = 50.00%
+
+------------------------------------IF Branch------------------------------------
+    50                                         1     Count coming in to IF
+    50              1                          1                 `uvm_info("run_phase", "write only sequence Completed", UVM_LOW)
+                                         ***0***     All False Count
+Branch totals: 1 hit of 2 branches = 50.00%
+
+------------------------------------IF Branch------------------------------------
+    52                                         1     Count coming in to IF
+    52              1                          1                 `uvm_info("run_phase", "read only sequence Starting", UVM_LOW)
+                                         ***0***     All False Count
+Branch totals: 1 hit of 2 branches = 50.00%
+
+------------------------------------IF Branch------------------------------------
+    54                                         1     Count coming in to IF
+    54              1                          1                 `uvm_info("run_phase", "read only sequence Completed", UVM_LOW)
+                                         ***0***     All False Count
+Branch totals: 1 hit of 2 branches = 50.00%
+
+------------------------------------IF Branch------------------------------------
+    56                                         1     Count coming in to IF
+    56              1                          1                 `uvm_info("run_phase", "write read sequence Starting", UVM_LOW)
+                                         ***0***     All False Count
+Branch totals: 1 hit of 2 branches = 50.00%
+
+------------------------------------IF Branch------------------------------------
+    58                                         1     Count coming in to IF
+    58              1                          1                 `uvm_info("run_phase", "write read sequence Completed", UVM_LOW)
+                                         ***0***     All False Count
+Branch totals: 1 hit of 2 branches = 50.00%
+
+------------------------------------IF Branch------------------------------------
+    60                                         1     Count coming in to IF
+    60              1                          1                 `uvm_info("run_phase", "All sequences Completed", UVM_LOW)
+                                         ***0***     All False Count
+Branch totals: 1 hit of 2 branches = 50.00%
+
+
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                      30        27         3    90.00%
+
+================================Statement Details================================
+
+Statement Coverage for instance /RAM_test_pkg --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File RAM_test.sv
+    1                                                package RAM_test_pkg;
+    2                                                
+    3                                                    import uvm_pkg::*;
+    4                                                    `include "uvm_macros.svh"
+    5                                                    import RAM_env_pkg::*;
+    6                                                    import RAM_config_pkg::*;
+    7                                                    import RAM_reset_sequence_pkg::*;
+    8                                                    import RAM_write_only_sequence_pkg::*;
+    9                                                    import RAM_read_only_sequence_pkg::*;
+    10                                                   import RAM_write_read_sequence_pkg::*;
+    11                                               
+    12                                                   class RAM_test extends uvm_test;
+    13              1                    ***0***             `uvm_component_utils(RAM_test)
+    13              2                    ***0***     
+    13              3                          4     
+    14                                                       virtual RAM_interface ram_if;
+    15                                                       RAM_env ram_env;
+    16                                                       RAM_config ram_config;
+    17                                                       RAM_reset_sequence ram_reset_seq;
+    18                                                       RAM_write_only_sequence ram_write_only_seq;
+    19                                                       RAM_read_only_sequence ram_read_only_seq;
+    20                                                       RAM_write_read_sequence ram_write_read_seq;
+    21                                               
+    22                                                       function new(string name = "RAM_test", uvm_component parent = null);
+    23              1                          1                 super.new(name, parent);
+    24                                                       endfunction
+    25                                               
+    26                                                       function void build_phase(uvm_phase phase);
+    27              1                          1                 super.build_phase(phase);
+    28              1                          1                 ram_env = RAM_env::type_id::create("ram_env", this);
+    29              1                          1                 ram_config = RAM_config::type_id::create("ram_config");
+    30              1                          1                 ram_reset_seq = RAM_reset_sequence::type_id::create("ram_reset_seq");
+    31              1                          1                 ram_write_only_seq = RAM_write_only_sequence::type_id::create("ram_write_only_seq");
+    32              1                          1                 ram_read_only_seq = RAM_read_only_sequence::type_id::create("ram_read_only_seq");
+    33              1                          1                 ram_write_read_seq = RAM_write_read_sequence::type_id::create("ram_write_read_seq");
+    34                                                           if(!uvm_config_db #(virtual RAM_interface)::get(this,"","RAM_IF",ram_config.ram_if))
+    35              1                    ***0***                     `uvm_fatal("build_phase","TEST - ERROR OCCURED")
+    36                                               
+    37              1                          1                 uvm_config_db#(RAM_config)::set(this, "*", "RAM_CFG", ram_config);
+    38              1                          1                 ram_config.is_active = UVM_ACTIVE;
+    39                                                       endfunction
+    40                                               
+    41                                                       task run_phase(uvm_phase phase);
+    42              1                          1                 super.run_phase(phase);
+    43              1                          1                 phase.raise_objection(this);
+    44              1                          1                 `uvm_info("run_phase", "reset sequence Starting", UVM_LOW)
+    45              1                          1                 ram_reset_seq.start(ram_env.ram_agent.ram_sequencer);
+    46              1                          1                 `uvm_info("run_phase", "reset sequence Completed", UVM_LOW)
+    47                                               
+    48              1                          1                 `uvm_info("run_phase", "write only sequence Starting", UVM_LOW)
+    49              1                          1                 ram_write_only_seq.start(ram_env.ram_agent.ram_sequencer);
+    50              1                          1                 `uvm_info("run_phase", "write only sequence Completed", UVM_LOW)
+    51                                               
+    52              1                          1                 `uvm_info("run_phase", "read only sequence Starting", UVM_LOW)
+    53              1                          1                 ram_read_only_seq.start(ram_env.ram_agent.ram_sequencer);
+    54              1                          1                 `uvm_info("run_phase", "read only sequence Completed", UVM_LOW)
+    55                                               
+    56              1                          1                 `uvm_info("run_phase", "write read sequence Starting", UVM_LOW)
+    57              1                          1                 ram_write_read_seq.start(ram_env.ram_agent.ram_sequencer);
+    58              1                          1                 `uvm_info("run_phase", "write read sequence Completed", UVM_LOW)
+    59                                               
+    60              1                          1                 `uvm_info("run_phase", "All sequences Completed", UVM_LOW)
+    61              1                          1                 phase.drop_objection(this);
+
+
+COVERGROUP COVERAGE:
+----------------------------------------------------------------------------------------------------------
+Covergroup                                             Metric       Goal       Bins    Status               
+                                                                                                         
+----------------------------------------------------------------------------------------------------------
+ TYPE /RAM_coverage_collector_pkg/RAM_coverage_collector/ram_coverage_cg 
+                                                      100.00%        100          -    Covered              
+    covered/total bins:                                    13         13          -                      
+    missing/total bins:                                     0         13          -                      
+    % Hit:                                            100.00%        100          -                      
+    Coverpoint din_cp                                 100.00%        100          -    Covered              
+        covered/total bins:                                 7          7          -                      
+        missing/total bins:                                 0          7          -                      
+        % Hit:                                        100.00%        100          -                      
+    Coverpoint rx_valid_cp                            100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+    Coverpoint tx_valid_cp                            100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+    Cross din_cp_rx_valid_cp                          100.00%        100          -    Covered              
+        covered/total bins:                                 1          1          -                      
+        missing/total bins:                                 0          1          -                      
+        % Hit:                                        100.00%        100          -                      
+    Cross din_cp_tx_valid_cp                          100.00%        100          -    Covered              
+        covered/total bins:                                 1          1          -                      
+        missing/total bins:                                 0          1          -                      
+        % Hit:                                        100.00%        100          -                      
+ Covergroup instance \/RAM_coverage_collector_pkg::RAM_coverage_collector::ram_coverage_cg  
+                                                      100.00%        100          -    Covered              
+    covered/total bins:                                    13         13          -                      
+    missing/total bins:                                     0         13          -                      
+    % Hit:                                            100.00%        100          -                      
+    Coverpoint din_cp                                 100.00%        100          -    Covered              
+        covered/total bins:                                 7          7          -                      
+        missing/total bins:                                 0          7          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin din_bins[0]                                  1065          1          -    Covered              
+        bin din_bins[1]                                   534          1          -    Covered              
+        bin din_bins[2]                                   701          1          -    Covered              
+        bin din_bins[3]                                   701          1          -    Covered              
+        bin write_transaction                             407          1          -    Covered              
+        bin read_transaction                              573          1          -    Covered              
+        bin write_read_transaction[0=>1=>2=>3]            127          1          -    Covered              
+    Coverpoint rx_valid_cp                            100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin rx_valid_bins_0                                52          1          -    Covered              
+        bin rx_valid_bins_1                              2949          1          -    Covered              
+    Coverpoint tx_valid_cp                            100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin tx_valid_bins_0                              2316          1          -    Covered              
+        bin tx_valid_bins_1                               685          1          -    Covered              
+    Cross din_cp_rx_valid_cp                          100.00%        100          -    Covered              
+        covered/total bins:                                 1          1          -                      
+        missing/total bins:                                 0          1          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin din_rx_valid_bins                        2949          1          -    Covered              
+    Cross din_cp_tx_valid_cp                          100.00%        100          -    Covered              
+        covered/total bins:                                 1          1          -                      
+        missing/total bins:                                 0          1          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin din_tx_valid_bins                         678          1          -    Covered              
+
+TOTAL COVERGROUP COVERAGE: 100.00%  COVERGROUP TYPES: 1
+
+DIRECTIVE COVERAGE:
+--------------------------------------------------------------------------------------------
+Name                                     Design Design   Lang File(Line)      Hits Status    
+                                         Unit   UnitType                                     
+--------------------------------------------------------------------------------------------
+/RAM_top/dut/inst/cover__read_addr_followed_by_read_data 
+                                         RAM_sva Verilog  SVA  RAM_sva.sv(50)   668 Covered   
+/RAM_top/dut/inst/cover__write_addr_followed_by_write_data 
+                                         RAM_sva Verilog  SVA  RAM_sva.sv(49)   989 Covered   
+/RAM_top/dut/inst/cover__read_data_input RAM_sva Verilog  SVA  RAM_sva.sv(48)   266 Covered   
+/RAM_top/dut/inst/cover__address_or_data_input 
+                                         RAM_sva Verilog  SVA  RAM_sva.sv(47)  2184 Covered   
+/RAM_top/dut/inst/cover__reset           RAM_sva Verilog  SVA  RAM_sva.sv(46)    50 Covered   
+
+TOTAL DIRECTIVE COVERAGE: 100.00%  COVERS: 5
+
+ASSERTION RESULTS:
+--------------------------------------------------------------------
+Name                 File(Line)                   Failure      Pass 
+                                                  Count        Count
+--------------------------------------------------------------------
+/RAM_top/dut/inst/a_reset
+                     RAM_sva.sv(39)                     0          1
+/RAM_top/dut/inst/a_address_or_data_input
+                     RAM_sva.sv(40)                     0          1
+/RAM_top/dut/inst/a_read_data_input
+                     RAM_sva.sv(41)                     0          1
+/RAM_top/dut/inst/a_write_addr_followed_by_write_data
+                     RAM_sva.sv(42)                     0          1
+/RAM_top/dut/inst/a_read_addr_followed_by_read_data
+                     RAM_sva.sv(43)                     0          1
+/RAM_write_read_sequence_pkg/RAM_write_read_sequence/body/#ublk#134331895#13/immed__19
+                     RAM_swrite_read_sequence.sv(19)
+                                                        0          1
+/RAM_read_only_sequence_pkg/RAM_read_only_sequence/body/#ublk#41103719#13/immed__20
+                     RAM_sread_only_sequence.sv(20)
+                                                        0          1
+/RAM_write_only_sequence_pkg/RAM_write_only_sequence/body/#ublk#139155847#13/immed__19
+                     RAM_swrite_only_sequence.sv(19)
+                                                        0          1
+
+Total Coverage By Instance (filtered view): 71.97%
+
